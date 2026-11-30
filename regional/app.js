@@ -1,4 +1,4 @@
-/* REGIONAL 41 — 지방 41개 구·군 부동산 데이터 랩 */
+/* REGIONAL 42 — 지방 42개 구·군 부동산 데이터 랩 */
 (function () {
 'use strict';
 
@@ -152,7 +152,7 @@ function scopeName() {
   const list = scopeList();
   if (S.sel.size === 1) return list[0].s;
   if (S.sel.size > 1) return (S.city === 'all' ? '' : S.city + ' ') + '선택 ' + list.length + '개 구·군';
-  if (S.city === 'all') return '지방 41개 구·군 전체';
+  if (S.city === 'all') return '지방 42개 구·군 전체';
   return S.city + ' ' + list.length + '개 구·군';
 }
 
@@ -175,7 +175,7 @@ function renderKPI() {
   const txJ = list.reduce((a, r) => a + (r.txJ || 0), 0);
   const txW = list.reduce((a, r) => a + (r.txW || 0), 0);
   const cells = [
-    { l: '범위 SCOPE', v: list.length, s: ' 개 구·군', d: S.city === 'all' ? '6개 시도 · 41개 구·군 전체' : S.city + ' · ' + list.length + '개 구·군' },
+    { l: '범위 SCOPE', v: list.length, s: ' 개 구·군', d: S.city === 'all' ? '7개 시도 · 42개 구·군 전체' : S.city + ' · ' + list.length + '개 구·군' },
     { l: '호가 매물', v: fmtN(mae + jeon), s: ' 건', d: fmtN(lx.length) + '단지 · 매매 ' + fmtN(mae) + ' · 전세 ' + fmtN(jeon) },
     { l: '실거래', v: fmtN(txA + txJ + txW), s: ' 건', d: '매매 ' + fmtN(txA) + ' · 전월세 ' + fmtN(txJ + txW) },
     { l: '매매 중위', v: cur[2] == null ? '—' : (cur[2] / 10000).toFixed(2), s: ' 억', d: '2026.1~11월 ' + fmtN(cur[1]) + '건', acc: true },
@@ -211,7 +211,7 @@ function renderScopeStrip() {
 /* ── 필터 UI ──────────────────────────────────────────── */
 function renderFilters() {
   // 시도 탭
-  const tabs = [{ k: 'all', n: '전체', c: 41 }].concat(CITIES.map(c => ({
+  const tabs = [{ k: 'all', n: '전체', c: 42 }].concat(CITIES.map(c => ({
     k: c.n, n: c.n, c: SGG.filter(r => r.c === c.n).length })));
   $('#cityTabs').innerHTML = tabs.map(t => `<button class="tab" data-city="${t.k}" aria-pressed="${S.city === t.k}">${esc(t.n)}<span class="n">${t.c}</span></button>`).join('');
   $$('#cityTabs .tab').forEach(b => b.onclick = () => {
@@ -285,7 +285,7 @@ function makeTooltip(host) {
   return tip;
 }
 function pngFooter(title) {
-  return { left: 'REGIONAL 41 · ' + title + ' · ' + scopeName(), right: '2026-11-27' };
+  return { left: 'REGIONAL 42 · ' + title + ' · ' + scopeName(), right: '2026-11-27' };
 }
 
 /* ── 01 시계열 ────────────────────────────────────────── */
@@ -495,7 +495,7 @@ function renderRank() {
         <span class="rval">${met.fmt(v)}</span>
       </div>`;
     }).join('')}</div>
-    ${all01.length > 15 ? `<button class="loadmore" id="rankAll">${S.rankAll ? '상위 15개만 보기' : '41개 전체 보기'}</button>` : ''}`;
+    ${all01.length > 15 ? `<button class="loadmore" id="rankAll">${S.rankAll ? '상위 15개만 보기' : '42개 전체 보기'}</button>` : ''}`;
     const ra = $('#rankAll'); if (ra) ra.onclick = () => { S.rankAll = !S.rankAll; renderRank(); };
   }
   $$('#rankBody [data-s]').forEach(n => n.onclick = () => {
@@ -571,7 +571,7 @@ function renderScatter() {
   });
   // 라벨(괴리율 상위)
   const outl = S.scatter === 'sgg' ? pts.filter(p => !p.flag && p.y > y0 && p.y < y1 && p.x > x0 && p.x < x1)
-    .sort((a, b) => b.y - a.y).slice(0, 41) : [];
+    .sort((a, b) => b.y - a.y).slice(0, 42) : [];
   const boxes = [];
   outl.forEach(p => {
     const short = p.label.length > 9 ? p.label.slice(0, 8) + '…' : p.label;
@@ -642,7 +642,7 @@ function renderScatter() {
 }
 function renderGapTable() {
   const list = scopeList().filter(r => r.gap != null || r.r26 != null);
-  const rows = list.slice().sort((a, b) => (b.gap || -99) - (a.gap || -99)).slice(0, 41);
+  const rows = list.slice().sort((a, b) => (b.gap || -99) - (a.gap || -99)).slice(0, 42);
   $('#gapTableCard').innerHTML = `<div class="tblwrap" style="padding:11px 14px 13px">
     <div style="font-size:11px;font-weight:800;color:var(--sub);letter-spacing:.06em;margin-bottom:6px">구·군별 괴리율·전세가율 <span style="font-weight:600;letter-spacing:0">· 호가 단지중위 vs 실거래 2026</span></div>
     <table><thead><tr><th>구·군</th><th>호가 전세가율</th><th>실거래 전세가율</th><th>차이</th><th>괴리율</th></tr></thead><tbody>
@@ -756,7 +756,7 @@ function renderFlow() {
   const host = $('#flowPlot'); if (!host) return;
   host.innerHTML = '';
   const key = (S.city === 'all' || S.sel.size) ? 'ALL' : CIDX.get(S.city).k;
-  const scopeLabel = S.city === 'all' ? '지방 41개 구·군' : (S.sel.size ? S.city : S.city + ' 전체');
+  const scopeLabel = S.city === 'all' ? '지방 42개 구·군' : (S.sel.size ? S.city : S.city + ' 전체');
   const all = C.monthly[key] || [];
   const arr = all.slice(-36);
   const W = Math.max(270, Math.round(host.clientWidth || 320));
@@ -808,7 +808,7 @@ function renderNotes() {
     <b>원천</b>
     <ul>
       <li><b>호가</b> — 네이버부동산 단지별 매매·전세 매물 ${fmtN(125468)}·${fmtN(6743)}건(합 ${fmtN(132211)}건), 매물 있는 ${fmtN(c.hogaCxWithListing)}단지 / 300세대+ ${fmtN(c.hogaCx)}단지. 동일매물 묶기(ad=true) 기준이라 같은 집의 중복 광고는 1건.</li>
-      <li><b>실거래</b> — 국토부 실거래가 2016~2026년 11개년, 6개 시도 원천 3,583,697행(해제 54,232 제외 후 3,529,465) 중 <b>41개 구·군 ${fmtN(c.txTotal)}건</b>(매매 ${fmtN(c.txMae)} · 전세 ${fmtN(c.txJeon)} · 월세 ${fmtN(c.txWolse)}). 해제 거래 54,232건 제외. 나머지는 아산·계룡 등 41개 지역 밖 시군구.</li>
+      <li><b>실거래</b> — 국토부 실거래가 2016~2026년 11개년, 7개 시도 원천 3,797,316행(정규화 1,589,878 매매·2,207,436 전월세) 중 <b>42개 구·군 ${fmtN(c.txTotal)}건</b>(매매 ${fmtN(c.txMae)} · 전세 ${fmtN(c.txJeon)} · 월세 ${fmtN(c.txWolse)}). 해제 거래 54,232건 제외. 나머지는 아산·계룡 등 42개 지역 밖 시군구.</li>
       <li><b>전세가율</b> — 같은 단지의 매매·전세를 매칭한 단지 중위값(실거래 ${M.ratioMiddleReal}%). 호가는 매물 ${fmtN(COUNT.ratioCxHoga)}단지 기준으로 따로 계산합니다.</li>
       <li><b>괴리율</b> — 호가 매매중위 ÷ 실거래 매매중위 − 1. ${fmtN(c.gapCx)}단지 연결, 중위 +${M.gapMedian}%.</li>
     </ul>
@@ -822,7 +822,7 @@ function renderNotes() {
       <li>괴리율은 표본이 적은 단지에서 크게 튑니다. '확인필요' 28곳은 단지명 유사도가 낮아 산점도에서 빈 원으로 표시했습니다.</li>
       <li>지역 라벨은 시·군·구 단위(예: 부산 해운대구)이고, 청주·천안은 충북·충남 소속입니다.</li>
     </ul>
-    <div style="font-size:10.5px;color:var(--sub)">단지 단위 집계는 단지 요약(132,025건) 기준이라 원천 매물 수(132,211건)와 186건 차이가 있습니다. 수도권 83개 지역은 <a href="../" style="color:var(--acc);font-weight:700">METRO 83</a>에서 봅니다. 이 페이지는 지방 41개 지역 전용으로 완전히 분리된 데이터셋을 씁니다.</div>`;
+    <div style="font-size:10.5px;color:var(--sub)">호가 단지 요약은 12,340단지 179,019건(매매 169,812·전세 9,207)입니다. 수도권 83개 지역은 <a href="../" style="color:var(--acc);font-weight:700">METRO 83</a>에서 봅니다. 이 페이지는 지방 42개 지역 전용으로 완전히 분리된 데이터셋을 씁니다.</div>`;
 }
 
 /* ── 랭킹 PNG용 SVG ──────────────────────────────────── */
@@ -832,7 +832,7 @@ function buildRankSvg() {
   const W = 900, rowH = 26, top = 66, H = top + list.length * rowH + 26;
   const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H });
   svg.appendChild(svgEl('rect', { x: 0, y: 0, width: W, height: H, fill: cv('--card') }));
-  const t = txtEl(18, 30, 'REGIONAL 41 · 구·군 랭킹 — ' + met.l, { 'font-size': 20, 'font-weight': 800, fill: cv('--ink') });
+  const t = txtEl(18, 30, 'REGIONAL 42 · 구·군 랭킹 — ' + met.l, { 'font-size': 20, 'font-weight': 800, fill: cv('--ink') });
   svg.appendChild(t);
   svg.appendChild(txtEl(18, 50, met.sub + ' · ' + list.length + '개 구·군 · ' + scopeName(), { 'font-size': 13, fill: cv('--sub') }));
   const maxv = met.get(list[0]), minv = Math.min.apply(null, list.map(r => met.get(r)));
@@ -901,10 +901,10 @@ function showPng(blob, name) {
 }
 async function savePng(kind) {
   let svg, foot, name;
-  if (kind === 'series') { svg = $('#seriesPlot svg'); foot = pngFooter('시계열 · ' + METRIC[S.series].l); name = 'regional41_시계열_' + METRIC[S.series].l; }
-  if (kind === 'scatter') { svg = $('#scatterPlot svg'); foot = pngFooter('괴리율×전세가율'); name = 'regional41_괴리율산점도'; }
-  if (kind === 'flow') { svg = $('#flowPlot svg'); foot = pngFooter('월별 거래 흐름'); name = 'regional41_월별거래'; }
-  if (kind === 'rank') { svg = buildRankSvg(); foot = pngFooter('구·군 랭킹 · ' + RANK[S.rank].l); name = 'regional41_랭킹_' + RANK[S.rank].l; }
+  if (kind === 'series') { svg = $('#seriesPlot svg'); foot = pngFooter('시계열 · ' + METRIC[S.series].l); name = 'regional42_시계열_' + METRIC[S.series].l; }
+  if (kind === 'scatter') { svg = $('#scatterPlot svg'); foot = pngFooter('괴리율×전세가율'); name = 'regional42_괴리율산점도'; }
+  if (kind === 'flow') { svg = $('#flowPlot svg'); foot = pngFooter('월별 거래 흐름'); name = 'regional42_월별거래'; }
+  if (kind === 'rank') { svg = buildRankSvg(); foot = pngFooter('구·군 랭킹 · ' + RANK[S.rank].l); name = 'regional42_랭킹_' + RANK[S.rank].l; }
   if (!svg) return toast('차트를 먼저 표시해 주세요');
   const blob = await pngBlob(svg, foot); if (!blob) return toast('이미지 생성에 실패했습니다');
   const file = new File([blob], name + '.png', { type: 'image/png' });
