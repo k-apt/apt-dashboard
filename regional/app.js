@@ -285,7 +285,7 @@ function makeTooltip(host) {
   return tip;
 }
 function pngFooter(title) {
-  return { left: 'REGIONAL 42 · ' + title + ' · ' + scopeName(), right: '2026-11-27' };
+  return { left: 'REGIONAL 42 · ' + title + ' · ' + scopeName(), right: M.asof };
 }
 
 /* ── 01 시계열 ────────────────────────────────────────── */
@@ -802,12 +802,12 @@ function renderNotes() {
   const c = COUNT;
   $('#notes').innerHTML = `
     <div class="src">
-      <span>호가 12차 · 2026-11-26</span><span>실거래 2016-01~2026-11</span>
+      <span>호가 22차 재검수 · ${M.hogaAsOf}</span><span>실거래 2016-01~2026-11</span>
       <span>단지마스터 ${fmtN(c.masterCx)}단지</span><span>${fmtN(c.masterHh)}세대</span>
     </div>
     <b>원천</b>
     <ul>
-      <li><b>호가</b> — 네이버부동산 단지별 매매·전세 매물 ${fmtN(125468)}·${fmtN(6743)}건(합 ${fmtN(132211)}건), 매물 있는 ${fmtN(c.hogaCxWithListing)}단지 / 300세대+ ${fmtN(c.hogaCx)}단지. 동일매물 묶기(ad=true) 기준이라 같은 집의 중복 광고는 1건.</li>
+      <li><b>호가</b> — 네이버부동산 단지별 매매·전세 매물 ${fmtN(c.hogaMae)}·${fmtN(c.hogaJeon)}건(합 ${fmtN(c.hogaMae + c.hogaJeon)}건), 매물 있는 ${fmtN(c.hogaCxWithListing)}단지 / 전체 ${fmtN(c.hogaCx)}단지. 동일매물 묶기(ad=true) 기준이라 같은 집의 중복 광고는 1건.</li>
       <li><b>실거래</b> — 국토부 실거래가 2016~2026년 11개년, 7개 시도 원천 3,797,316행(정규화 1,589,878 매매·2,207,436 전월세) 중 <b>42개 구·군 ${fmtN(c.txTotal)}건</b>(매매 ${fmtN(c.txMae)} · 전세 ${fmtN(c.txJeon)} · 월세 ${fmtN(c.txWolse)}). 해제 거래 54,232건 제외. 나머지는 아산·계룡 등 42개 지역 밖 시군구.</li>
       <li><b>전세가율</b> — 같은 단지의 매매·전세를 매칭한 단지 중위값(실거래 ${M.ratioMiddleReal}%). 호가는 매물 ${fmtN(COUNT.ratioCxHoga)}단지 기준으로 따로 계산합니다.</li>
       <li><b>괴리율</b> — 호가 매매중위 ÷ 실거래 매매중위 − 1. ${fmtN(c.gapCx)}단지 연결, 중위 +${M.gapMedian}%.</li>
@@ -822,7 +822,7 @@ function renderNotes() {
       <li>괴리율은 표본이 적은 단지에서 크게 튑니다. '확인필요' 28곳은 단지명 유사도가 낮아 산점도에서 빈 원으로 표시했습니다.</li>
       <li>지역 라벨은 시·군·구 단위(예: 부산 해운대구)이고, 청주·천안은 충북·충남 소속입니다.</li>
     </ul>
-    <div style="font-size:10.5px;color:var(--sub)">호가 단지 요약은 12,340단지 179,019건(매매 169,812·전세 9,207)입니다. 수도권 83개 지역은 <a href="../" style="color:var(--acc);font-weight:700">METRO 83</a>에서 봅니다. 이 페이지는 지방 42개 지역 전용으로 완전히 분리된 데이터셋을 씁니다.</div>`;
+    <div style="font-size:10.5px;color:var(--sub)">호가 단지 요약은 ${fmtN(c.hogaCx)}단지 ${fmtN(c.hogaMae + c.hogaJeon)}건(매매 ${fmtN(c.hogaMae)}·전세 ${fmtN(c.hogaJeon)})입니다. 수도권 83개 지역은 <a href="../" style="color:var(--acc);font-weight:700">METRO 83</a>에서 봅니다. 이 페이지는 지방 42개 지역 전용으로 완전히 분리된 데이터셋을 씁니다.</div>`;
 }
 
 /* ── 랭킹 PNG용 SVG ──────────────────────────────────── */
