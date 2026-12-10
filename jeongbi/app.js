@@ -358,7 +358,39 @@ function tabHTML(t){
     <span id="cnt2">${f.view==='list'?'목록':f.view==='map'?'지도':'규모 분포'}</span></div>
 
   <div id="view">${f.view==='list'?listHTML(t,arr):f.view==='map'?mapHTML(t):chartHTML(t,arr)}</div>
+  ${refBlock(t)}
 </div>`;
+}
+
+function refBlock(t){
+  const R={
+    redev:[
+      ['엑셀 원자료 내려받기', './files/redev_2026-12.xlsx','doc'],
+      ['서울시 정비사업 정보몽땅','https://cleanup.seoul.go.kr/',''],
+      ['서울 열린데이터광장 · 도시계획사업','https://data.seoul.go.kr/',''],
+      ['경기도 정비사업 통계','https://www.gg.go.kr/','']
+    ],
+    reb:[
+      ['엑셀 원자료 내려받기','./files/reb_2026-12.xlsx','doc'],
+      ['서울시 정비사업 정보몽땅','https://cleanup.seoul.go.kr/',''],
+      ['국토교통부 1기 신도시 선도지구','https://www.molit.go.kr/',''],
+      ['인천광역시 도시정비사업 추진현황','https://renewal.incheon.go.kr/','']
+    ],
+    rem:[
+      ['엑셀 원자료 내려받기','./files/rem_2026-11.xlsx','doc'],
+      ['지도 카드 15장 보기','../remodeling/maps.html',''],
+      ['한국리모델링협회 월별 추진현황','https://www.remodeling.or.kr/board/?ncode=a0007',''],
+      ['전국 리모델링 추진단지 아카이브','https://unjena.com/1292',''],
+      ['인천광역시 리모델링 추진현황','https://www.incheon.go.kr/open/OPEN010201/beffatInfoPublictDetail?bbsNo=3004661','']
+    ]
+  }[t];
+  return `<section class="sec" style="margin-top:22px">
+    <div class="card panel" style="padding:14px 16px">
+      <div style="font-size:11.5px;color:var(--muted);font-weight:800;margin-bottom:8px">원자료 · 참고 링크</div>
+      <div class="lks">${R.map(([label,u,k])=>`<a href="${u}" ${u.startsWith('http')?'target="_blank" rel="noopener"':''} class="${k}">${esc(label)}</a>`).join('')}</div>
+      <div class="note" style="margin-top:9px">기준일 ${t==='redev'?'2026-12-03':t==='reb'?'2026-12-01':'2026-11-28'} · 규모·단계는 공개된 원자료 기준이고, 미공개 항목은 ‘–’로 표시했습니다.</div>
+    </div>
+  </section>`;
 }
 
 function listHTML(t,arr){
@@ -409,8 +441,8 @@ function mapHTML(t){
   return `<div class="mapwrap">
     <div id="map"></div>
     <button class="mapfit" id="mapfit">전체 보기</button>
-    <div class="mapleg">${T[t].stageShort.map((s,i)=>`<span class="ln"><i style="background:${T[t].colors[i]}"></i>${s}</span>`).join('')}
-      <div style="margin-top:2px;color:var(--light)">○ 점선 = 자치구 중심(위치 미공개) · 원 크기 = ${T[t].sizeLabel}</div>
+    <div class="mapleg"><div class="lgs">${T[t].stageShort.map((s,i)=>`<span class="ln"><i style="background:${T[t].colors[i]}"></i>${s}</span>`).join('')}</div>
+      <div class="lg2">○ 점선 = 자치구 중심 · ● 원 크기 = ${T[t].sizeLabel}</div>
     </div>
   </div>`;
 }
