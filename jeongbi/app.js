@@ -61,7 +61,8 @@ const STATE = {
     reb:{view:'list',st:0,rg:'',gu:'',q:'',sort:'hh',limit:60},
     rem:{view:'list',st:0,rg:'',gu:'',q:'',sort:'hh',limit:60}
   },
-  hq:''
+  hq:'',
+  cmp:{st:0,rg:'',view:'stage'}
 };
 
 /* ---------- helpers ---------- */
@@ -136,8 +137,10 @@ function docLinks(it){
 }
 
 /* ---------- router ---------- */
+const TABS=['home','compare','redev','reb','rem'];
+const normTab=t=>TABS.indexOf(t)>=0?t:'home';
 function go(tab, opt){
-  if(!T[tab] && tab!=='home') tab='home';
+  tab=normTab(tab);
   if(!$('#sheet').hidden) closeSheet();
   STATE.tab=tab;
   if(opt && opt.st!=null){ const t=opt.t||tab; if(STATE.f[t]) STATE.f[t].st=opt.st; }
@@ -153,8 +156,10 @@ function go(tab, opt){
 function render(){
   const m=$('#main');
   if(STATE.tab==='home') m.innerHTML=homeHTML();
+  else if(STATE.tab==='compare') m.innerHTML=compareHTML();
   else m.innerHTML=tabHTML(STATE.tab);
-  if(STATE.tab!=='home'){
+  if(STATE.tab==='compare') setTimeout(paintCompare,20);
+  else if(STATE.tab!=='home'){
     const t=STATE.tab, f=STATE.f[t];
     if(f.view==='map') setTimeout(()=>drawMap(t),30);
     if(f.view==='chart') setTimeout(()=>drawChart(t),30);
@@ -234,6 +239,13 @@ function homeHTML(){
   </section>
 
   <div class="wrap" style="padding:0">
+    <a class="cmpcta" href="#/compare">
+      <div class="cl">
+        <span class="ct">규모 비교</span>
+        <span class="cs">재개발 면적 · 재건축·리모델링 세대수 비교</span>
+      </div>
+      <span class="cr">한눈에 보기 <i>→</i></span>
+    </a>
     <div class="search" style="margin:14px 0 0">
       <svg viewBox="0 0 24 24" fill="none" stroke="#15181C" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
       <input id="homeq" type="search" placeholder="전체 통합 검색 — 단지·구역명, 자치구 (예: 잠실, 개포, 부평)" autocomplete="off" value="${esc(STATE.hq)}">
@@ -749,10 +761,295 @@ function renderHQ(){
   </div>`;
 }
 
+/* ================= COMPARE (#/compare) ================= */
+const CMPK={redev:{k:'a',u:'㎡'},reb:{k:'hh',u:'세대'},rem:{k:'hh',u:'세대'}};
+const CMPLAB={redev:'구역면적',reb:'단지 세대수',rem:'단지 세대수'};
+const CMPT=['redev','reb','rem'];
+const GURG={'강남구':'gA','서초구':'gA','송파구':'gB','강동구':'gB','용산구':'gC','중구':'gC','종로구':'gC','성동구':'gC','광진구':'gC','동대문구':'gD','중랑구':'gD','성북구':'gD','강북구':'gD','도봉구':'gD','노원구':'gD','은평구':'gE','서대문구':'gE','마포구':'gE','영등포구':'gF','구로구':'gF','금천구':'gF','양천구':'gF','강서구':'gF','동작구':'gG','관악구':'gG'};
+const RGG=[['gA','강남·서초'],['gB','송파·강동'],['gC','용산·도심'],['gD','동북'],['gE','서북'],['gF','서남'],['gG','동남'],['gH','경기'],['gI','인천']];
+const RGN={}; RGG.forEach(r=>{ RGN[r[0]]=r[1]; });
+function grpOf(x){
+  if(x.sido==='경기') return 'gH';
+  if(x.sido==='인천') return 'gI';
+  return GURG[x.gu]||'gG';
+}
+const DOM={};
+(function(){
+  const a=D.redev.map(x=>x.a).filter(v=>v>0).sort((p,q)=>p-q);
+  DOM.redev=[a[0]*0.8,a[a.length-1]*1.12];
+  const b=D.reb.map(x=>x.hh).concat(D.rem.map(x=>x.hh)).filter(v=>v>0).sort((p,q)=>p-q);
+  DOM.hh=[b[0]*0.8,b[b.length-1]*1.12];
+  DOM.reb=DOM.hh; DOM.rem=DOM.hh;
+})();
+const sx=(v,dom,x0,x1)=>{
+  const a=Math.log10(dom[0]), b=Math.log10(dom[1]);
+  const t=(Math.log10(Math.max(dom[0],Math.min(dom[1],v)))-a)/(b-a);
+  return x0+t*(x1-x0);
+};
+const sv=(t,v)=>(v==null||!isFinite(v))?'–':(t==='redev'?short(v,''):nf(v));
+const svu=(t,v)=>(v==null||!isFinite(v))?'–':(t==='redev'?short(v,'㎡'):nf(v));
+function medOf(v){ const a=v.slice().sort((p,q)=>p-q), n=a.length; return n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2; }
+function ticksFor(dom){
+  const out=[], a=Math.log10(dom[0]), b=Math.log10(dom[1]);
+  for(let e=Math.floor(a);e<=Math.ceil(b);e++){
+    [1,3].forEach(m=>{ const v=m*Math.pow(10,e); if(v>=dom[0]*0.98 && v<=dom[1]*1.02) out.push(v); });
+  }
+  return out;
+}
+const tlab=v=>v>=10000?(v/10000)+'만':nf(v);
+
+function cmpRows(t){
+  const f=STATE.cmp, k=CMPK[t].k;
+  let a=D[t].filter(x=>x[k]!=null);
+  if(f.st) a=a.filter(x=>x.st===f.st);
+  if(f.rg) a=a.filter(x=>grpOf(x)===f.rg);
+  return a;
+}
+function cmpCount(t,pred){ return D[t].filter(x=>x[CMPK[t].k]!=null && pred(x)).length; }
+function statOf(arr,t){
+  const k=CMPK[t].k, v=arr.map(x=>x[k]).filter(x=>x!=null).sort((a,b)=>a-b), n=v.length;
+  if(!n) return {n:0};
+  const sum=v.reduce((a,b)=>a+b,0);
+  return {n,sum,mean:sum/n,med:n%2?v[(n-1)/2]:(v[n/2-1]+v[n/2])/2,max:v[n-1],min:v[0]};
+}
+
+function compareHTML(){
+  const f=STATE.cmp;
+  const A={}, S={};
+  CMPT.forEach(t=>{ A[t]=cmpRows(t); S[t]=statOf(A[t],t); });
+  const tot=D.redev.length+D.reb.length+D.rem.length;
+  const sel=S.redev.n+S.reb.n+S.rem.n;
+  const stC=[0,0,0,0,0,0];
+  CMPT.forEach(t=>{ for(let i=1;i<=6;i++) stC[i-1]+=cmpCount(t,x=>x.st===i && (!f.rg||grpOf(x)===f.rg)); });
+  const rgC={};
+  RGG.forEach(r=>{ rgC[r[0]]=0; });
+  CMPT.forEach(t=>{ for(let i=0;i<RGG.length;i++){ const c=RGG[i][0];
+    rgC[c]+=cmpCount(t,x=>grpOf(x)===c && (!f.st||x.st===f.st)); } });
+  const allN=CMPT.reduce((a,t)=>a+cmpCount(t,()=>true),0);
+
+  return `
+<div class="wrap">
+  <section class="cmphead">
+    <div class="row"><span class="pill">규모 비교</span><span>2026.12 기준 · 같은 눈금으로 본 크기</span></div>
+    <h2>정비사업 규모 비교</h2>
+    <p>재개발 구역면적 583곳 · 재건축 세대수 642곳 · 리모델링 세대수 131곳 — 단위가 다르므로 각 유형의 눈금 안에서 분포를 봅니다.
+    세대수는 재건축과 리모델링이 같은 축을 쓰므로 두 유형은 위치를 그대로 비교할 수 있습니다.</p>
+    <div class="tstats">
+      <div class="tstat"><b>${nf(S.redev.n)}</b><span>재개발 곳수</span></div>
+      <div class="tstat"><b>${sv('redev',S.redev.med)}</b><span>재개발 중앙 ㎡</span></div>
+      <div class="tstat"><b>${nf(S.reb.n)}</b><span>재건축 곳수</span></div>
+      <div class="tstat"><b>${sv('reb',S.reb.med)}</b><span>재건축 중앙 세대</span></div>
+      <div class="tstat"><b>${nf(S.rem.n)}</b><span>리모델링 곳수</span></div>
+      <div class="tstat"><b>${sv('rem',S.rem.med)}</b><span>리모델링 중앙 세대</span></div>
+    </div>
+  </section>
+
+  <div class="tools">
+    <div class="frow" id="crg"><span class="lab">권역</span>
+      <button class="chip ${!f.rg?'on':''}" data-rg="">전체<span class="c">${nf(allN)}</span></button>
+      ${RGG.map(r=>`<button class="chip ${f.rg===r[0]?'on':''}" data-rg="${r[0]}">${esc(r[1])}<span class="c">${rgC[r[0]]||0}</span></button>`).join('')}
+    </div>
+    <div class="frow" id="cst"><span class="lab">단계</span>
+      <button class="chip ${!f.st?'on':''}" data-st="0">전체<span class="c">${nf(allN)}</span></button>
+      ${[1,2,3,4,5,6].map(i=>`<button class="chip ${f.st===i?'on':''}" data-st="${i}">${esc(T.redev.stageShort[i-1])}<span class="c">${stC[i-1]||0}</span></button>`).join('')}
+    </div>
+  </div>
+
+  <div class="count" id="cmpcount">
+    <span><b>${nf(sel)}</b>곳${sel!==allN?` <span style="color:var(--light)">/ 전체 ${nf(allN)}</span>`:''}${f.rg?' · '+esc(RGN[f.rg]):''}${f.st?' · '+esc(T.redev.stageShort[f.st-1]):''}</span>
+    <span>면적·세대수 보유 기준</span>
+  </div>
+
+  <section class="sec" style="padding-top:6px">
+    <div class="sec-h"><h2>재건축 vs 리모델링 세대수</h2><p>같은 축 · 점 1개 = 단지 1곳</p></div>
+    <div class="card panel">
+      <div class="ovrow">
+        <div class="ovcap"><b style="color:var(--reb)">재건축</b><span>${S.reb.n?`${nf(S.reb.n)}곳 · 중앙 ${nf(S.reb.med)}세대 · 평균 ${nf(S.reb.mean)}세대 · 최대 ${nf(S.reb.max)}세대`:'0곳 · 조건에 맞는 단지 없음'}</span></div>
+        <div id="ov-reb"></div>
+      </div>
+      <div class="ovrow">
+        <div class="ovcap"><b style="color:var(--rem)">리모델링</b><span>${S.rem.n?`${nf(S.rem.n)}곳 · 중앙 ${nf(S.rem.med)}세대 · 평균 ${nf(S.rem.mean)}세대 · 최대 ${nf(S.rem.max)}세대`:'0곳 · 조건에 맞는 단지 없음'}</span></div>
+        <div id="ov-rem"></div>
+      </div>
+      <div id="ov-axis" class="cmpaxis"></div>
+      <div class="cmpnote">가로축은 세대수(로그) — 두 유형이 같은 축이라 점의 위치를 그대로 비교할 수 있습니다.
+      세로 흔들림은 겹친 점을 푼 것, 실선은 중앙값·점선은 평균, 오른쪽 이름은 그 유형의 최대 단지입니다. 점을 누르면 단지 상세가 열립니다.</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>3개 유형 나란히</h2><div class="seg" id="cseg">
+      <button data-v="stage" class="${f.view==='stage'?'on':''}">단계별</button>
+      <button data-v="region" class="${f.view==='region'?'on':''}">권역별</button>
+    </div></div>
+    <div class="cmp3">${CMPT.map(t=>card3(t,A[t])).join('')}</div>
+    <div class="cmpnote">세로줄은 각 줄의 중앙값, 오른쪽 숫자는 그 줄의 곳수입니다. 왼쪽 둘째 줄은 그 줄에서 가장 큰 구역·단지이고 그 점만 크게 찍었습니다.</div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><h2>규모 통계 비교</h2><p>${f.rg||f.st?'현재 필터 기준':'전체 기준'} · 곳수·평균·중앙값·최대</p></div>
+    ${cmpTables()}
+  </section>
+
+  <footer class="ft">
+    재개발 구역면적 · 서울시 정비사업 정보몽땅(2026.12) + 서울플랜+ 도시계획사업 공간정보(2026.09)<br>
+    재건축·리모델링 세대수 · 지자체 고시·정비사업 통계(2026.12) · 한국리모델링협회 월별 추진현황 — 세대수는 계획세대수 우선, 없으면 기존세대수<br>
+    화면의 규모는 공개된 원자료 기준이며 미공개 항목은 ‘–’로 표시했습니다. 재개발(㎡)과 세대수는 단위가 달라 유형 안에서만 직접 비교할 수 있습니다.
+  </footer>
+</div>`;
+}
+
+function card3(t,A){
+  const s=statOf(A,t), cfg=T[t], acc=cfg.accent;
+  const top=A.filter(x=>x[CMPK[t].k]>0).sort((a,b)=>b[CMPK[t].k]-a[CMPK[t].k]).slice(0,3);
+  return `<div class="card c3">
+    <div class="c3h"><i class="dt" style="background:${acc}"></i><b>${cfg.label}</b><span class="u">${CMPLAB[t]}${t==='redev'?' ㎡':''}</span><a class="go2" href="#/${t}">목록 →</a></div>
+    <div class="c3n">${nf(s.n)}<small>곳</small></div>
+    <div class="c3s">평균 <b>${s.n?sv(t,s.mean)+CMPK[t].u:'–'}</b> · 중앙 <b>${s.n?sv(t,s.med)+CMPK[t].u:'–'}</b> · 최대 <b>${s.n?sv(t,s.max)+CMPK[t].u:'–'}</b></div>
+    <div class="c3chart" id="c3-${t}"></div>
+    <div class="c3top">상위 · ${top.map(x=>esc(x.n)).join(' · ')||'–'}</div>
+  </div>`;
+}
+
+function cmpTables(){
+  const rows=CMPT.map(t=>{ const s=statOf(cmpRows(t),t); return {t,s}; });
+  const sum1=`<div class="card panel">
+    <table class="sum cmpsum"><thead><tr><th>유형</th><th>곳수</th><th>평균</th><th>중앙값</th><th>최대</th><th>합계</th></tr></thead>
+    <tbody>${rows.map(r=>`<tr><td><i class="d" style="background:${T[r.t].accent}"></i>${T[r.t].label}<span class="u2">${CMPK[r.t].u}</span></td>
+      <td><b>${nf(r.s.n)}</b></td><td>${sv(r.t,r.s.mean)}</td><td>${sv(r.t,r.s.med)}</td><td>${sv(r.t,r.s.max)}</td>
+      <td>${r.s.n?(r.t==='redev'?nf(r.s.sum/1e4)+'만<span class="u2">㎡</span>':nf(r.s.sum)+'<span class="u2">세대</span>'):'–'}</td></tr>`).join('')}</tbody></table>
+  </div>`;
+  const perStage=CMPT.map(t=>{
+    const arr=cmpRows(t), s=statOf(arr,t), acc=T[t].accent;
+    const line=(lab,sub)=>{
+      const st=statOf(sub,t);
+      return `<tr><td>${lab}</td><td>${st.n||0}</td><td>${st.n?sv(t,st.mean):'–'}</td><td>${st.n?sv(t,st.med):'–'}</td><td>${st.n?sv(t,st.max):'–'}</td></tr>`;
+    };
+    return `<div class="card panel">
+      <div class="c3h"><i class="dt" style="background:${acc}"></i><b>${T[t].label}</b><span class="u">${CMPK[t].u}</span></div>
+      <table class="sum"><thead><tr><th>단계</th><th>곳수</th><th>평균</th><th>중앙값</th><th>최대</th></tr></thead>
+      <tbody>${line('전체',arr)}${[1,2,3,4,5,6].map(i=>line(esc(T.redev.stageShort[i-1]),arr.filter(x=>x.st===i))).join('')}</tbody></table>
+    </div>`;
+  }).join('');
+  return sum1+`<div class="cmpgrid">${perStage}</div>`;
+}
+
+/* --- ① 겹쳐 보기 --- */
+function overlayBand(t,arr,W){
+  const H=76, l=8, r=10, pt=6;
+  const dom=DOM.hh, acc=T[t].accent, cy=H/2, amp=H/2-pt;
+  let s='<svg class="cmpsvg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">';
+  s+='<rect x="0" y="0" width="'+W+'" height="'+H+'" rx="9" fill="#FCFBF8"/>';
+  ticksFor(dom).forEach(v=>{ const x=sx(v,dom,l,W-r).toFixed(1);
+    s+='<line x1="'+x+'" x2="'+x+'" y1="3" y2="'+(H-3)+'" stroke="#EEEAE1"/>'; });
+  s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+cy+'" y2="'+cy+'" stroke="#E7E3D9"/>';
+  if(!arr.length){
+    s+='<text x="'+(W/2)+'" y="'+(cy+4)+'" text-anchor="middle" font-size="10" fill="#9AA0A8">조건에 맞는 단지가 없습니다</text>';
+    return s+'</svg>';
+  }
+  const st0=statOf(arr,t);
+  if(st0.med!=null){ const x=sx(st0.med,dom,l,W-r).toFixed(1);
+    s+='<line x1="'+x+'" x2="'+x+'" y1="3" y2="'+(H-3)+'" stroke="'+acc+'" stroke-width="1.7"/>'; }
+  if(st0.mean!=null){ const x=sx(st0.mean,dom,l,W-r).toFixed(1);
+    s+='<line x1="'+x+'" x2="'+x+'" y1="3" y2="'+(H-3)+'" stroke="'+acc+'" stroke-width="1.2" stroke-dasharray="3 3" opacity=".75"/>'; }
+  arr.forEach(it=>{
+    const v=it.hh; if(!(v>0)) return;
+    const x=sx(v,dom,l,W-r);
+    const j=((it._i*2654435761)>>>0)%1000/1000;
+    const y=cy+(j-.5)*2*amp;
+    s+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="2.4" fill="'+acc+'" fill-opacity=".42" stroke="transparent" stroke-width="6" data-open="'+it.id+'"><title>'+esc(it.n)+' · '+nf(v)+'세대</title></circle>';
+  });
+  const top=arr.filter(x=>x.hh>0).sort((a,b)=>b.hh-a.hh)[0];
+  if(top){
+    const x=sx(top.hh,dom,l,W-r);
+    const right= x-7>W*0.45;
+    const txt=top.n.length>10?top.n.slice(0,10)+'…':top.n;
+    s+='<text x="'+(right?x-7:x+7)+'" y="14" text-anchor="'+(right?'end':'start')+'" font-size="9" font-weight="700" fill="#3A4048" stroke="#fff" stroke-width="2.6" paint-order="stroke" stroke-linejoin="round">'+esc(txt)+'</text>';
+  }
+  return s+'</svg>';
+}
+function axisSVG(W){
+  const H=20, l=8, r=10;
+  let s='<svg class="cmpsvg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">';
+  ticksFor(DOM.hh).forEach(v=>{
+    const x=sx(v,DOM.hh,l,W-r).toFixed(1);
+    s+='<line x1="'+x+'" x2="'+x+'" y1="0" y2="4" stroke="#D6D1C6"/>';
+    s+='<text x="'+x+'" y="14" text-anchor="middle" font-size="9" fill="#9AA0A8">'+tlab(v)+'</text>';
+  });
+  return s+'</svg>';
+}
+function paintOverlay(){
+  const box=$('#ov-reb'); if(!box) return;
+  const W=Math.max(240,Math.round(box.clientWidth));
+  ['reb','rem'].forEach(t=>{
+    const el=$('#ov-'+t); if(!el) return;
+    el.innerHTML=overlayBand(t,cmpRows(t),W);
+  });
+  const ax=$('#ov-axis');
+  if(ax) ax.innerHTML=axisSVG(Math.max(240,Math.round(ax.clientWidth)));
+}
+
+/* --- ② 3유형 스트립 --- */
+function stripSVG(t,rows,W){
+  const region=STATE.cmp.view==='region';
+  const RH=30, PT=2, PB=2, H=PT+rows.length*RH+PB;
+  const L=62, R=40, bL=L, bR=W-R;
+  const dom=DOM[t], acc=T[t].accent, k=CMPK[t].k;
+  let s='<svg class="cmpsvg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">';
+  rows.forEach((row,ri)=>{
+    const y0=PT+ri*RH, cy=y0+RH/2+1;
+    if(ri%2===1) s+='<rect x="0" y="'+y0+'" width="'+W+'" height="'+RH+'" fill="#FBFAF7"/>';
+    s+='<text x="'+(L-5)+'" y="'+(y0+13)+'" text-anchor="end" font-size="9" font-weight="700" fill="#383E46">'+esc(row.name)+'</text>';
+    const vals=row.items.map(x=>x[k]).filter(v=>v>0);
+    if(vals.length){
+      const rMax=Math.max.apply(null,vals);
+      const mi=row.items.filter(x=>x[k]===rMax)[0];
+      if(mi){ const nm=mi.n.length>7?mi.n.slice(0,7)+'\u2026':mi.n;
+        s+='<text x="'+(L-5)+'" y="'+(y0+24)+'" text-anchor="end" font-size="8" fill="#A8A493">'+esc(nm)+'</text>'; }
+    }
+    s+='<line x1="'+bL+'" x2="'+bR+'" y1="'+cy+'" y2="'+cy+'" stroke="#EDEAE3"/>';
+    s+='<text x="'+(W-3)+'" y="'+(cy+3.2)+'" text-anchor="end" font-size="9" fill="#9AA0A8">'+(row.items.length||'0')+'</text>';
+    if(!vals.length) return;
+    const mx=sx(medOf(vals),dom,bL,bR).toFixed(1);
+    s+='<line x1="'+mx+'" x2="'+mx+'" y1="'+(y0+4)+'" y2="'+(y0+RH-4)+'" stroke="'+acc+'" stroke-width="1.2" opacity=".5"/>';
+    const rowMax=Math.max.apply(null,vals), amp=RH/2-8;
+    row.items.forEach(it=>{
+      const v=it[k]; if(!(v>0)) return;
+      const x=sx(v,dom,bL,bR);
+      const j=((it._i*2654435761)>>>0)%1000/1000;
+      const y=cy+(j-.5)*2*amp;
+      const big=(v===rowMax);
+      const col=region?acc:stageColor(t,it.st);
+      const ttl=it.n+' \u00b7 '+it.slabel+' \u00b7 '+(t==='redev'?short(v,'\u33a1'):nf(v)+'\uc138\ub300');
+      s+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(big?4.8:1.9)+'" fill="'+col+'" fill-opacity="'+(big?'.95':'.5')+'" stroke="transparent" stroke-width="6" data-open="'+it.id+'"><title>'+esc(ttl)+'</title></circle>';
+    });
+  });
+  return s+'</svg>';
+}
+function paintCards(){
+  const region=STATE.cmp.view==='region';
+  CMPT.forEach(t=>{
+    const box=$('#c3-'+t); if(!box) return;
+    const W=Math.max(200,Math.round(box.clientWidth));
+    const arr=cmpRows(t);
+    const rows = region
+      ? RGG.map(r=>({name:r[1],items:arr.filter(x=>grpOf(x)===r[0])}))
+      : [1,2,3,4,5,6].map(i=>({name:T.redev.stageShort[i-1],items:arr.filter(x=>x.st===i)}));
+    box.innerHTML=stripSVG(t,rows,W);
+  });
+}
+function paintCompare(){ paintOverlay(); paintCards(); }
+
 /* ---------- events ---------- */
 function bindMain(){
   const main=$('#main');
   main.onclick = (e)=>{
+    const crg=e.target.closest('#crg .chip');
+    if(crg){ STATE.cmp.rg=crg.dataset.rg; render(); return; }
+    const cst=e.target.closest('#cst .chip');
+    if(cst){ STATE.cmp.st=+cst.dataset.st; render(); return; }
+    const cseg=e.target.closest('#cseg button');
+    if(cseg){ STATE.cmp.view=cseg.dataset.v; render(); return; }
     const st=e.target.closest('[data-stage]');
     if(st){ go(st.dataset.type,{st:+st.dataset.st,t:st.dataset.type}); return; }
     const fit=e.target.closest('#mapfit');
@@ -816,12 +1113,13 @@ $('#sheet').addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSheet(); });
 let rt;
 window.addEventListener('resize',()=>{
-  if(STATE.tab!=='home' && STATE.f[STATE.tab].view==='chart'){ clearTimeout(rt); rt=setTimeout(()=>drawChart(STATE.tab),150); }
+  if(STATE.tab!=='home' && STATE.f[STATE.tab] && STATE.f[STATE.tab].view==='chart'){ clearTimeout(rt); rt=setTimeout(()=>drawChart(STATE.tab),150); }
+  if(STATE.tab==='compare'){ clearTimeout(rt); rt=setTimeout(paintCompare,150); }
   if(MAP) setTimeout(()=>MAP.invalidateSize(),120);
 });
 window.addEventListener('hashchange',()=>{
   const t=(location.hash||'#/home').replace('#/','').split('?')[0];
-  go(T[t]||t==='home'?t:'home');
+  go(normTab(t));
 });
 
 function setHeaderH(){
@@ -831,7 +1129,7 @@ function setHeaderH(){
 function boot(){
   setHeaderH();
   const t=(location.hash||'#/home').replace('#/','').split('?')[0];
-  go(T[t]?t:'home');
+  go(normTab(t));
   window.addEventListener('resize',setHeaderH);
 }
 boot();

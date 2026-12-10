@@ -284,6 +284,53 @@ padding:16px 18px 12px;border-bottom:1px solid var(--line);z-index:2}
 
 footer.ft{margin:34px 0 0;padding:18px 0 30px;border-top:1px solid var(--line);font-size:10.5px;color:var(--light);line-height:1.75;letter-spacing:0}
 
+/* ---------- compare ---------- */
+nav.tabs a[data-tab="compare"].on{border-color:var(--ink)}
+.cmpcta{display:flex;align-items:center;gap:12px;margin:14px 0 0;padding:13px 15px;border:1px solid var(--line2);
+border-radius:14px;background:var(--paper);box-shadow:var(--shadow);transition:transform .16s ease}
+.cmpcta:active{transform:translateY(1px)}
+.cmpcta .cl{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.cmpcta .ct{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;letter-spacing:-.02em}
+.cmpcta .ct:before{content:"";width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#3E6A7C,#9E6A46 52%,#5C7A55)}
+.cmpcta .cs{font-size:11px;color:var(--muted);letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmpcta .cr{flex:0 0 auto;font-size:11.5px;font-weight:750;color:var(--ink2);display:flex;align-items:center;gap:4px}
+.cmpcta .cr i{font-style:normal;color:var(--light);font-size:13px}
+.cmphead{padding:24px 0 0}
+.cmphead .row{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);letter-spacing:0}
+.cmphead .pill{border:1px solid var(--line2);background:var(--paper);border-radius:999px;padding:3px 9px;font-weight:700;color:var(--ink2)}
+.cmphead h2{font-size:26px;margin:9px 0 6px;letter-spacing:-.04em}
+.cmphead p{margin:0;font-size:13px;color:var(--ink2);line-height:1.65;max-width:740px}
+.cmp3{display:grid;grid-template-columns:1fr;gap:12px}
+.c3{padding:13px 14px 11px}
+.c3h{display:flex;align-items:center;gap:6px}
+.c3h .dt{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+.c3h b{font-size:13px;letter-spacing:-.02em}
+.c3h .u{font-size:10px;color:var(--muted);letter-spacing:0}
+.c3h .go2{margin-left:auto;font-size:10.5px;color:var(--light);font-weight:650}
+.c3n{margin-top:7px;font-size:25px;font-weight:850;letter-spacing:-.045em;line-height:1.05}
+.c3n small{font-size:11px;font-weight:700;color:var(--muted);margin-left:3px;letter-spacing:0}
+.c3s{margin-top:3px;font-size:10.5px;color:var(--muted);line-height:1.6;letter-spacing:0}
+.c3s b{color:var(--ink2);font-weight:750}
+.c3chart{margin:7px -2px 0}
+.c3top{margin-top:5px;font-size:10px;color:var(--light);line-height:1.5;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmpsvg{display:block}
+.cmpsvg text{font-family:inherit;font-variant-numeric:tabular-nums;letter-spacing:0}
+.cmpsvg circle{cursor:pointer}
+.ovrow+.ovrow{margin-top:11px}
+.ovcap{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin:0 0 4px}
+.ovcap b{font-size:12.5px;letter-spacing:-.02em}
+.ovcap span{font-size:10.5px;color:var(--muted);letter-spacing:0}
+.cmpaxis{margin-top:1px}
+.cmpnote{font-size:10px;color:var(--light);line-height:1.7;margin-top:8px;letter-spacing:0}
+.cmpgrid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+.cmpgrid .sum td{font-size:11px;padding:6px 0}
+.cmpgrid .sum th{font-size:9.5px;padding-bottom:5px}
+.frow+.frow{margin-top:5px}
+.cmpsum td,.cmpsum th{font-size:11px}
+.cmpsum .u2{font-size:9px;color:var(--light);margin-left:3px;font-weight:600}
+.cmpsum .d{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;vertical-align:1px}
+@media(min-width:900px){.cmp3,.cmpgrid{grid-template-columns:repeat(3,1fr)}}
+
 @media(min-width:760px){
   .hstat{display:flex}
   .list{grid-template-columns:1fr 1fr}
@@ -302,7 +349,7 @@ footer.ft{margin:34px 0 0;padding:18px 0 30px;border-top:1px solid var(--line);f
   .brand h1{font-size:15px}
   .brand p{font-size:10.5px}
   nav.tabs{padding:0 8px}
-  nav.tabs a{padding:8px 11px 10px;font-size:13px}
+  nav.tabs a{padding:8px 9px 10px;font-size:12.5px}
   .hero{padding:20px 0 0}
   .hero h2{font-size:24px}
   .hero p{font-size:13px}
@@ -322,6 +369,8 @@ footer.ft{margin:34px 0 0;padding:18px 0 30px;border-top:1px solid var(--line);f
   .mgrid{grid-template-columns:repeat(2,1fr)}
   .mgrid .m.wide{grid-column:span 2}
   .thead h2{font-size:23px}
+  .sec-h{flex-wrap:wrap;gap:4px 10px}
+  .sec-h h2{flex:1 1 100%}
   .sheet .pn{max-height:92dvh}
 }
 </style>
@@ -342,6 +391,7 @@ footer.ft{margin:34px 0 0;padding:18px 0 30px;border-top:1px solid var(--line);f
   </div>
   <nav class="tabs" id="tabs">
     <a href="#/home" data-tab="home">전체</a>
+    <a href="#/compare" data-tab="compare">규모 비교</a>
     <a href="#/redev" data-tab="redev">재개발<span class="n" id="n-redev">861</span></a>
     <a href="#/reb" data-tab="reb">재건축<span class="n" id="n-reb">737</span></a>
     <a href="#/rem" data-tab="rem">리모델링<span class="n" id="n-rem">148</span></a>
