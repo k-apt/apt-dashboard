@@ -889,6 +889,8 @@ function compareHTML(){
   <section class="sec">
     <div class="sec-h"><h2>규모 통계 비교</h2><p>${f.rg||f.st?'현재 필터 기준':'전체 기준'} · 곳수·평균·중앙값·최대</p></div>
     ${cmpTables()}
+    <div class="cmpnote">재개발 구역면적은 861곳 중 583곳만 원자료에 공개돼 있고, 경기 141곳은 면적이 없어 이 비교에서 빠집니다.
+    재건축·리모델링 세대수는 계획세대수 우선, 없으면 기존세대수입니다.</div>
   </section>
 
   <footer class="ft">
