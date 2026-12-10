@@ -58,7 +58,7 @@ const T = {
 const STATE = {
   tab:'home',
   f:{
-    redev:{view:'list',st:0,rg:'',gu:'',q:'',sort:'a',limit:60},
+    redev:{view:'list',st:0,rg:'',gu:'',q:'',sort:'a',limit:60,polyOnly:false},
     reb:{view:'list',st:0,rg:'',gu:'',q:'',sort:'hh',limit:60},
     rem:{view:'list',st:0,rg:'',gu:'',q:'',sort:'hh',limit:60}
   },
@@ -173,7 +173,7 @@ function refreshView(){
   const v=$('#view'); if(!v) return;
   v.innerHTML = f.view==='list'?listHTML(t,arr):f.view==='map'?mapHTML(t):chartHTML(t,arr);
   const c=$('#cntline');
-  if(c) c.innerHTML = `<span><b>${nf(arr.length)}</b>곳${arr.length!==D[t].length?` <span style="color:var(--light)">/ 전체 ${nf(D[t].length)}</span>`:''}${f.st?` · ${esc(cfg.stage[f.st-1])}`:''}${f.rg?` · ${esc((D.reg[t][f.rg]||[])[0]||f.rg)}`:''}</span><span>${f.view==='list'?'목록':f.view==='map'?'지도':'규모 분포'}</span>`;
+  if(c) c.innerHTML = `<span><b>${nf(arr.length)}</b>곳${arr.length!==D[t].length?` <span style="color:var(--light)">/ 전체 ${nf(D[t].length)}</span>`:''}${f.st?` · ${esc(cfg.stage[f.st-1])}`:''}${f.rg?` · ${esc((D.reg[t][f.rg]||[])[0]||f.rg)}`:''}${t==='redev'&&f.polyOnly?' · 경계 보유 '+POLY_N+'곳만':''}</span><span>${f.view==='list'?'목록':f.view==='map'?'지도':'규모 분포'}</span>`;
   if(f.view==='map') setTimeout(()=>drawMap(t),20);
   if(f.view==='chart') setTimeout(()=>drawChart(t),20);
 }
@@ -467,6 +467,7 @@ function mapHTML(t){
   return `<div class="mapwrap">
     <div id="map"></div>
     <button class="mapfit" id="mapfit">전체 보기</button>
+    ${t==='redev'?`<button class="mapfit" id="mapoly" style="right:10px;top:46px;${STATE.f.redev.polyOnly?'background:rgba(163,230,53,.9);color:#101216;border-color:transparent':''}">${STATE.f.redev.polyOnly?'경계만 ✓':'경계만'}</button>`:''}
     <div class="mapleg"><div class="lgs">${T[t].stageShort.map((s,i)=>`<span class="ln"><i style="background:${T[t].colors[i]}"></i>${s}</span>`).join('')}</div>
       <div class="lg2">● 원 크기 = ${T[t].sizeLabel} · 점선 원 = 자치구·법정동 중심${t==='redev'?' · 실선 도형 = 고시 경계':''}</div>
     </div>
@@ -508,7 +509,8 @@ function drawMap(t){
   if(!m){ mEl.innerHTML='<div class="empty">지도를 불러오지 못했습니다.</div>'; return; }
   m.invalidateSize();
   LG.clearLayers();
-  const arr=filtered(t);
+  let arr=filtered(t);
+  if(t==='redev'&&STATE.f.redev.polyOnly) arr=arr.filter(x=>x.g&&x.g.poly);
   const sized=arr.filter(x=>x.sz!=null);
   const maxSz=Math.max(1,...sized.map(x=>x.sz));
   const pts=[];
@@ -1614,6 +1616,8 @@ function bindMain(){
     if(st){ go(st.dataset.type,{st:+st.dataset.st,t:st.dataset.type}); return; }
     const fit=e.target.closest('#mapfit');
     if(fit){ drawMap(STATE.tab); return; }
+    const po=e.target.closest('#mapoly');
+    if(po){ STATE.f.redev.polyOnly=!STATE.f.redev.polyOnly; refreshView(); return; }
     const open=e.target.closest('[data-open]');
     if(open && !e.target.closest('[data-stop]')){ e.preventDefault(); openSheet(open.dataset.open); return; }
     const gu=e.target.closest('[data-gu]');
