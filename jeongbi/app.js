@@ -138,6 +138,7 @@ function docLinks(it){
 /* ---------- router ---------- */
 function go(tab, opt){
   if(!T[tab] && tab!=='home') tab='home';
+  if(!$('#sheet').hidden) closeSheet();
   STATE.tab=tab;
   if(opt && opt.st!=null){ const t=opt.t||tab; if(STATE.f[t]) STATE.f[t].st=opt.st; }
   if(opt && opt.rg!=null){ const t=opt.t||tab; if(STATE.f[t]) STATE.f[t].rg=opt.rg; }
@@ -433,7 +434,9 @@ function itemHTML(t,it){
   </div>`;
 }
 function shortBuilder(b){
-  return String(b).split(/[,/·]/)[0].replace(/주식회사|\(주\)|㈜/g,'').trim().slice(0,12);
+  const parts=String(b).replace(/주식회사|\(주\)|㈜/g,' ').split(/[,/·\s]+/).filter(Boolean);
+  const uniq=[]; parts.forEach(p=>{ if(!uniq.some(q=>q===p||q.indexOf(p)===0||p.indexOf(q)===0)) uniq.push(p); });
+  return uniq.slice(0,2).join('·').slice(0,20);
 }
 
 /* ---------- MAP ---------- */
