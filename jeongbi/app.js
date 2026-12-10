@@ -919,7 +919,7 @@ function cmpTables(){
     <table class="sum cmpsum"><thead><tr><th>유형</th><th>곳수</th><th>평균</th><th>중앙값</th><th>최대</th><th>합계</th></tr></thead>
     <tbody>${rows.map(r=>`<tr><td><i class="d" style="background:${T[r.t].accent}"></i>${T[r.t].label}<span class="u2">${CMPK[r.t].u}</span></td>
       <td><b>${nf(r.s.n)}</b></td><td>${sv(r.t,r.s.mean)}</td><td>${sv(r.t,r.s.med)}</td><td>${sv(r.t,r.s.max)}</td>
-      <td>${r.s.n?(r.t==='redev'?nf(r.s.sum/1e4)+'만<span class="u2">㎡</span>':nf(r.s.sum)+'<span class="u2">세대</span>'):'–'}</td></tr>`).join('')}</tbody></table>
+      <td>${r.s.n?(nf(r.s.sum/1e4)+'만<span class="u2">'+CMPK[r.t].u+'</span>'):'–'}</td></tr>`).join('')}</tbody></table>
   </div>`;
   const perStage=CMPT.map(t=>{
     const arr=cmpRows(t), s=statOf(arr,t), acc=T[t].accent;

@@ -326,7 +326,8 @@ border-radius:14px;background:var(--paper);box-shadow:var(--shadow);transition:t
 .cmpgrid .sum td{font-size:11px;padding:6px 0}
 .cmpgrid .sum th{font-size:9.5px;padding-bottom:5px}
 .frow+.frow{margin-top:5px}
-.cmpsum td,.cmpsum th{font-size:11px}
+.cmpsum td,.cmpsum th{font-size:11px;white-space:nowrap}
+.cmpgrid .sum td,.cmpgrid .sum th{white-space:nowrap}
 .cmpsum .u2{font-size:9px;color:var(--light);margin-left:3px;font-weight:600}
 .cmpsum .d{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;vertical-align:1px}
 @media(min-width:900px){.cmp3,.cmpgrid{grid-template-columns:repeat(3,1fr)}}
@@ -369,6 +370,8 @@ border-radius:14px;background:var(--paper);box-shadow:var(--shadow);transition:t
   .mgrid{grid-template-columns:repeat(2,1fr)}
   .mgrid .m.wide{grid-column:span 2}
   .thead h2{font-size:23px}
+  .cmpsum td,.cmpsum th{font-size:10px}
+  .cmpsum .u2{font-size:8.5px}
   .sec-h{flex-wrap:wrap;gap:4px 10px}
   .sec-h h2{flex:1 1 100%}
   .sheet .pn{max-height:92dvh}
