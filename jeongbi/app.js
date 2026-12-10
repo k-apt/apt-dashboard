@@ -223,7 +223,7 @@ function homeHTML(){
       <span class="t"><i class="dot" style="background:var(--redev)"></i>재개발</span>
       <span class="go">›</span>
       <div class="big">${nf(M.redev_total)}<small>곳</small></div>
-      <div class="sub">면적 보유 <b>${nf(M.redev_area)}곳</b> · 고시 경계 ${nf(Object.keys(D.poly).length)}곳<br>평균 ${nf(avg(rv,'a'))}㎡ · 중앙 ${nf(median(rv,'a'))}㎡</div>
+      <div class="sub">면적 보유 <b>${nf(M.redev_area)}곳</b> · 고시 경계 ${nf(POLY_N)}곳<br>평균 ${nf(avg(rv,'a'))}㎡ · 중앙 ${nf(median(rv,'a'))}㎡</div>
     </a>
     <a class="kpi" data-t="reb" href="#/reb">
       <span class="t"><i class="dot" style="background:var(--reb)"></i>재건축</span>
