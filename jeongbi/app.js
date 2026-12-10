@@ -454,16 +454,16 @@ const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Li
 const ESRI_REF='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}';
 function addBase(m){
   // 넓게 볼 때는 Esri 라이트그레이(깔끔), 확대하면 OSM 상세 타일
-  L.tileLayer(ESRI,{attribution:'Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors',
-    maxNativeZoom:13, maxZoom:13, detectRetina:true}).addTo(m);
+  L.tileLayer(ESRI,{attribution:'&copy; Esri, HERE, Garmin', maxNativeZoom:13, maxZoom:13, detectRetina:true}).addTo(m);
   L.tileLayer(ESRI_REF,{maxNativeZoom:13, maxZoom:13, opacity:.9, detectRetina:true}).addTo(m);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{minZoom:14, maxZoom:19,
-    attribution:'&copy; OpenStreetMap contributors'}).addTo(m);
+    attribution:'&copy; OpenStreetMap'}).addTo(m);
 }
 function ensureMap(){
   if(MAP) return MAP;
   if(!window.L) return null;
   MAP=L.map('map',{scrollWheelZoom:true,zoomControl:true,attributionControl:true,preferCanvas:true});
+  if(MAP.attributionControl) MAP.attributionControl.setPrefix(false);
   addBase(MAP);
   LG=L.layerGroup().addTo(MAP);
   return MAP;
@@ -692,7 +692,7 @@ function openSheet(id){
       <div class="sub">${pill(t,it)} ${it.f && it.f!==it.n?' · '+esc(it.f):''}<br>${esc(it.gu||'')} ${it.dong?esc(it.dong):''} · ${esc(locTxt)}</div>
     </div>
     <div class="sh-b">
-      <div class="mgrid">${mg.map(([k,v])=>`<div class="m"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('')}${mg.length%2?'<div class="m"></div>':''}</div>
+      <div class="mgrid">${mg.map(([k,v],i)=>`<div class="m${mg.length%2&&i===mg.length-1?' wide':''}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('')}</div>
       ${it.note?`<div class="blk"><h4>메모</h4><div class="note">${esc(it.note)}</div></div>`:''}
       ${tl}${extra}${envH}
       <div class="blk"><h4>위치</h4>
