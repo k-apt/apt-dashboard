@@ -450,15 +450,12 @@ let MAP=null, LG=null, MAP_T=null;
 const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}';
 const ESRI_REF='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}';
 function addBase(m){
-  const base=L.tileLayer(ESRI,{attribution:'Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors',maxZoom:19,detectRetina:true});
-  let fell=false;
-  base.on('tileerror',()=>{
-    if(fell) return; fell=true;
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(m).bringToBack();
-  });
-  base.addTo(m);
-  L.tileLayer(ESRI_REF,{maxZoom:19,opacity:.9,detectRetina:true}).addTo(m);
-  return base;
+  // 넓게 볼 때는 Esri 라이트그레이(깔끔), 확대하면 OSM 상세 타일
+  L.tileLayer(ESRI,{attribution:'Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors',
+    maxNativeZoom:13, maxZoom:13, detectRetina:true}).addTo(m);
+  L.tileLayer(ESRI_REF,{maxNativeZoom:13, maxZoom:13, opacity:.9, detectRetina:true}).addTo(m);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{minZoom:14, maxZoom:19,
+    attribution:'&copy; OpenStreetMap contributors'}).addTo(m);
 }
 function ensureMap(){
   if(MAP) return MAP;
