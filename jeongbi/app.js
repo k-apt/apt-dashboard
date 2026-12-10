@@ -567,7 +567,7 @@ function popupHTML(t,it){
 function chartHTML(t,arr){
   return `<div class="card chartbox">
     <canvas id="strip"></canvas>
-    <div class="chartnote">가로축은 ${T[t].sizeLabel}(${T[t].unit}) 로그 스케일 · 세로는 단계 · 점 하나가 사업 1곳 · 점을 누르면 상세가 열립니다.<br>아래 표는 ${T[t].sizeLabel}이(가) 확인된 ${nf(arr.filter(x=>x.sz!=null).length)}곳 기준입니다.</div>
+    <div class="chartnote">가로축은 ${T[t].sizeLabel}(${T[t].unit}) 로그 스케일 · 세로는 단계 · 점 하나가 사업 1곳 · 점을 누르면 상세가 열립니다.<br>아래 표는 ${T[t].sizeLabel}${josa(T[t].sizeLabel,'이','가')} 확인된 ${nf(arr.filter(x=>x.sz!=null).length)}곳 기준입니다.</div>
     <table class="sum"><thead><tr><th>단계</th><th>곳수</th><th>평균</th><th>중앙값</th><th>합계</th><th>최대</th></tr></thead>
     <tbody>${[1,2,3,4,5,6].map(st=>{
       const sub=arr.filter(x=>x.st===st&&x.sz!=null);
@@ -870,6 +870,12 @@ function szTxt(t,v){
   if(t==='redev') return v>=10000 ? (Math.round(v/1000)/10)+'만㎡' : nf(v)+'㎡';
   return nf(v)+'세대';
 }
+function josa(word,a,b){
+  const w=String(word||'').trim(); if(!w) return b;
+  const c=w.charCodeAt(w.length-1);
+  if(c>=0xAC00&&c<=0xD7A3) return ((c-0xAC00)%28)?a:b;
+  return b;
+}
 function sumTxt2(t,v){
   if(v==null||!isFinite(v)) return '–';
   if(t==='redev'){ const m=v/1e4; return (m>=1000?nf(m):(Math.round(m*10)/10).toLocaleString('ko-KR'))+'만㎡'; }
@@ -921,7 +927,7 @@ function ovCard(o){
     ins='<div class="ovins"><b>'+esc(cfg.stage[o.hi])+'</b> 단계가 가장 크다 — 평균 '+szTxt(t,a)+
       ' · '+esc(cfg.stageShort[o.lo])+' 단계 '+szTxt(t,b)+'의 '+(Math.round(a/b*10)/10)+'배</div>';
   }else if(o.maxItem){
-    ins='<div class="ovins"><b>'+esc(shortName(o.maxItem.n))+'</b> 이(가) 가장 크다 — '+szTxt(t,o.max)+'</div>';
+    ins='<div class="ovins"><b>'+esc(shortName(o.maxItem.n))+'</b>'+josa(shortName(o.maxItem.n),'이','가')+' 가장 크다 — '+szTxt(t,o.max)+'</div>';
   }
   const top3=D[t].filter(x=>x[o.key]>0).sort((a,b)=>b[o.key]-a[o.key]).slice(0,3)
     .map(x=>esc(shortName(x.n))).join(' · ');
@@ -1267,7 +1273,7 @@ function figureInsight(fig){
   if(!good.length) return '';
   const hi=good[0], lo=good[good.length-1];
   const ratio=lo.mean>0?(Math.round(hi.mean/lo.mean*10)/10):null;
-  return '<b>'+esc(hi.p.title)+'</b>이(가) 가장 크다 — 평균 '+szTxt(t,hi.mean)+
+  return '<b>'+esc(hi.p.title)+'</b>'+josa(hi.p.title,'이','가')+' 가장 크다 — 평균 '+szTxt(t,hi.mean)+
     (ratio?' · '+esc(lo.p.title)+' '+szTxt(t,lo.mean)+'의 '+ratio+'배':'');
 }
 function legendHTML(fig){
