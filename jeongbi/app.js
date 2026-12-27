@@ -502,7 +502,7 @@ function drawMap(t){
   const top=mEl.getBoundingClientRect().top;
   mEl.style.height=Math.max(340, window.innerHeight-top-14)+'px';
   const m=ensureMap();
-  if(!m){ mEl.innerHTML='<div class="empty">지도를 불러오지 못했습니다.</div>'; return; }
+  if(!m){ mEl.innerHTML='<div class="empty">지도를 불러오지 못했습니다</div>'; return; }
   m.invalidateSize();
   LG.clearLayers();
   let arr=filtered(t);
@@ -736,7 +736,7 @@ function openSheet(id){
       ${tl}${extra}${envH}
       <div class="blk"><h4>위치</h4>
         ${ctr?`<div id="smap"></div><div class="note" style="margin-top:5px">${ctr.polyOnly?'고시 경계(실측 폴리곤) 위치':ctr.ap===0?'실제 위치(단지·구역 경계 기준)':ctr.ap===1?'주소 기반 추정 위치':'법정동 중심 표시 — 정확한 위치는 원문 확인'} · 지도 © OpenStreetMap</div>`
-        :`<div class="note">좌표 미확보 — 아래 지도 링크에서 위치를 확인하세요.</div><div class="lks" style="margin-top:7px"><a href="${mapLink(it)}" target="_blank" rel="noopener">네이버 지도에서 찾기</a></div>`}
+        :`<div class="note">좌표 미확보 · 아래 지도 링크에서 확인</div><div class="lks" style="margin-top:7px"><a href="${mapLink(it)}" target="_blank" rel="noopener">네이버 지도에서 찾기</a></div>`}
       </div>
       <div class="blk"><h4>참고 링크</h4><div class="lks">${links}</div></div>
       <div class="blk"><div class="note">출처 · ${esc(it.src||'')}${it.url?` · <a href="${it.url}" target="_blank" rel="noopener" style="text-decoration:underline">원문</a>`:''}</div></div>
@@ -784,7 +784,7 @@ function renderHQ(){
       <span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:650">${esc(it.n)}</span>
       <span style="flex:0 0 auto;font-size:10.5px;color:var(--light)">${esc(it.gu||'')}</span>
     </div>`).join('')}
-    ${hits.length>24?`<div style="font-size:11px;color:var(--light);padding-top:8px">검색어를 더 구체적으로 입력하거나 유형 탭에서 필터를 사용하세요.</div>`:''}
+    ${hits.length>24?`<div style="font-size:11px;color:var(--light);padding-top:8px">검색어를 더 좁히거나 유형 탭 필터 사용</div>`:''}
   </div>`;
 }
 
