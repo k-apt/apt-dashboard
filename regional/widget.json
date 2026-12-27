@@ -1,0 +1,27 @@
+{
+  "title": "REGIONAL 42",
+  "site": "https://k-apt.github.io/apt-dashboard/regional/",
+  "updated_at": "2026-12-27T16:05:00+09:00",
+  "updated_kst": "12-27 16:05 KST",
+  "asof": "2026-11-30",
+  "counts": {
+    "sgg": 42,
+    "cities": 7,
+    "hogaCx": 12340,
+    "hogaMae": 170720,
+    "hogaJeon": 9215,
+    "txTotal": 3183754,
+    "txMae": 1294262,
+    "txJeon": 1111642,
+    "masterHh": 2857156
+  },
+  "ratio": 72.0,
+  "gap": 8.8,
+  "summary": {
+    "mmed": 33000,
+    "jmed": 25000,
+    "wolseShare": 52.4,
+    "deals2026": 97566
+  },
+  "cities": ["부산", "대구", "대전", "울산", "청주", "천안", "세종"]
+}

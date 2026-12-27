@@ -4,6 +4,14 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#F4F6F9" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="REGIONAL 42" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+<link rel="manifest" href="manifest.webmanifest" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="REGIONAL 42 · 지방 42개 구·군 부동산 데이터 랩" />
 <meta property="og:description" content="부산·대구·대전·울산·청주·천안·세종 42개 구·군 | 호가 12,340단지 · 2016~2026 실거래 379만 행 시계열·랭킹·산점도" />
@@ -11,7 +19,7 @@
 <title>REGIONAL 42 · 지방 42개 구·군 부동산 데이터 랩</title>
 <script>(function(){try{var t=localStorage.getItem('apt_theme');if(t!=='light'&&t!=='dark')t='light';
 document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="style.css?v=20261227" />
 </head>
 <body>
 <div class="wrap">
@@ -28,6 +36,22 @@ document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
       <button class="tgl" id="themeBtn" aria-label="라이트/다크 모드 전환">☾</button>
     </div>
   </div>
+
+  <!-- 상단 3버튼: 위젯 설정하기 · 홈 화면에 추가 · 링크 공유하기 -->
+  <section class="top-actions" id="topActions" aria-label="위젯·홈 화면·공유">
+    <div class="top-head">
+      <img class="top-icon" src="icon-192.png" alt="">
+      <div class="top-text">
+        <div class="top-title">REGIONAL 42 홈 화면·위젯</div>
+        <div class="top-desc">아이콘·위젯으로 바로 열고, 링크도 보내요</div>
+      </div>
+    </div>
+    <div class="top-btns" role="group" aria-label="빠른 실행">
+      <button class="act act-widget" id="widgetBtn" type="button" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8"/></svg><span>위젯 설정하기</span></button>
+      <button class="act act-install" id="installBtn" type="button" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg><span id="installBtnLabel">홈 화면에 추가</span></button>
+      <button class="act act-share" id="shareBtn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m8 7 4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>링크 공유하기</span></button>
+    </div>
+  </section>
 
   <div class="kpis" id="kpis"></div>
 
@@ -86,7 +110,7 @@ document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
     <div class="sec-hd">
       <div>
         <h2 class="sec-t"><span>02</span>구·군 랭킹</h2>
-        <p class="sec-d" id="rankDesc">42개 구·군을 지표별로 비교 · 행을 누르면 단지까지 드릴다운</p>
+        <p class="sec-d" id="rankDesc">42개 구·군 비교 · 행을 누르면 단지까지</p>
       </div>
       <div class="tools">
         <button class="btn sm" id="rankView" aria-pressed="false">표로 보기</button>
@@ -103,7 +127,7 @@ document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
     <div class="sec-hd">
       <div>
         <h2 class="sec-t"><span>03</span>괴리율 × 전세가율</h2>
-        <p class="sec-d" id="scatterDesc">호가가 실거래보다 얼마나 비싼가 · 점 하나가 단지 하나</p>
+        <p class="sec-d" id="scatterDesc">호가−실거래 격차 · 점 하나가 단지 하나</p>
       </div>
       <div class="tools">
         <button class="btn sm" id="scatterView" aria-pressed="false">구·군 평균</button>
@@ -122,13 +146,13 @@ document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
     <div class="sec-hd">
       <div>
         <h2 class="sec-t"><span>04</span>단지 검색 · 드릴다운</h2>
-        <p class="sec-d" id="cxDesc">호가 2,788단지 + 실거래 9,635단지 · 이름·동으로 검색</p>
+        <p class="sec-d" id="cxDesc">호가 12,340단지 · 실거래 8,992단지 · 이름·동으로 검색</p>
       </div>
     </div>
     <div class="card" style="padding:12px 12px 4px">
       <div class="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M16.2 16.2 21 21"></path></svg>
-        <input id="cxSearch" type="search" placeholder="단지명 · 동 이름 (예: 해운대, 센텀)" autocomplete="off" enterkeyhint="search" />
+        <input id="cxSearch" type="search" placeholder="단지명·동 이름 검색" autocomplete="off" enterkeyhint="search" />
         <button id="cxClear" class="hide">지우기</button>
       </div>
       <div class="mtabs" id="cxTabs" style="margin-bottom:4px"></div>
@@ -173,7 +197,7 @@ document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
     <div class="hd"><b id="pngName">차트 PNG</b><button class="xbtn" style="font-size:18px" data-pngclose="1">✕</button></div>
     <img id="pngImg" alt="저장할 차트 이미지" />
     <div class="ft">
-      <span class="hint">이미지를 <b>길게 눌러</b> 「사진에 저장」을 누르면 사진첩에 저장됩니다.</span>
+      <span class="hint">이미지를 <b>길게 눌러</b> 「사진에 저장」</span>
       <button class="ghost" id="pngDl">파일로 저장</button>
       <button class="primary" data-pngclose="1">닫기</button>
     </div>
@@ -181,8 +205,284 @@ document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 </div>
 <div class="note-toast" id="toast"></div>
 
+<dialog class="install-sheet" id="installSheet" aria-labelledby="installSheetTitle">
+  <div class="install-sheet-in">
+    <div class="install-sheet-head">
+      <img src="icon-192.png" alt="">
+      <div>
+        <h2 id="installSheetTitle">홈 화면에 추가하기</h2>
+        <p class="lede" id="installLede">아래 순서대로 하면 홈 화면에 REGIONAL 42 아이콘이 생겨요</p>
+      </div>
+      <button class="install-close" id="installClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <ol class="install-steps" id="installSteps"></ol>
+    <p class="install-note" id="installNote"></p>
+    <details class="install-other" id="installOther">
+      <summary>다른 기기에서는?</summary>
+      <div id="installOtherBody"></div>
+    </details>
+  </div>
+</dialog>
+
+<dialog class="install-sheet widget-sheet" id="widgetSheet" aria-labelledby="widgetSheetTitle">
+  <div class="install-sheet-in">
+    <div class="install-sheet-head">
+      <img src="icon-192.png" alt="">
+      <div>
+        <h2 id="widgetSheetTitle">홈 화면 위젯 설정</h2>
+        <p class="lede">Scriptable 앱(무료)으로 <b>구·군·호가·전세가율</b>을 아이폰 홈 화면 위젯에 띄워요</p>
+      </div>
+      <button class="install-close" id="widgetClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <ol class="install-steps">
+      <li><span>App Store에서 <b>Scriptable</b> 앱을 설치해요 (무료)</span></li>
+      <li><span>Scriptable → 오른쪽 위 <b>+</b> → 아래 코드를 <b>전부 붙여넣기</b> → 이름 <code>REGIONAL 42</code>로 저장해요</span></li>
+      <li><span>홈 화면을 길게 눌러 <b>+</b> → <b>Scriptable</b> → 크기 <b>Medium</b>(또는 Small) → 위젯 편집에서 스크립트 <code>REGIONAL 42</code>를 골라요</span></li>
+      <li><span>위젯 편집의 <b>Parameter</b>에 <code>cities</code>를 넣으면 7개 시도 이름을 보여줘요</span></li>
+    </ol>
+    <div class="w-code-head">
+      <span class="w-code-label">scriptable_widget.js</span>
+      <button class="w-copy" id="widgetCopy" type="button">전체 복사</button>
+    </div>
+    <pre class="w-code" id="widgetCode" tabindex="0">불러오는 중…</pre>
+    <div class="w-links">
+      <a class="w-link" href="scriptable_widget.js" download="Regional42.js">.js 파일 다운로드</a>
+      <span class="w-chip" id="widgetJsonState">위젯 데이터 확인 중…</span>
+    </div>
+    <p class="install-note">홈 화면 앱으로도 바로 열 수 있어요. <button class="w-inline" id="widgetToInstall" type="button">홈 화면에 추가 안내 보기</button></p>
+  </div>
+</dialog>
+
+<!-- 상단 3버튼: 위젯 설정하기 · 홈 화면에 추가 · 링크 공유하기 -->
+<script>
+(function () {
+  var SHARE_URL = "https://k-apt.github.io/apt-dashboard/regional/";
+  var APP_NAME = "REGIONAL 42 · 지방 부동산 데이터 랩";
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("on"); }, 2400);
+  }
+  function openDialog(d) {
+    if (typeof d.showModal === "function") { if (!d.open) d.showModal(); }
+    else d.setAttribute("open", "");
+  }
+  function closeDialog(d) {
+    if (typeof d.close === "function" && d.open) d.close();
+    else d.removeAttribute("open");
+  }
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+          .then(function () { resolve(true); })
+          .catch(function () { resolve(legacyCopy(text)); });
+      } else {
+        resolve(legacyCopy(text));
+      }
+    });
+  }
+
+  /* 2. 홈 화면에 추가 */
+  var installBtn = document.getElementById("installBtn");
+  var installSheet = document.getElementById("installSheet");
+  var stepsEl = document.getElementById("installSteps");
+  var noteEl = document.getElementById("installNote");
+  var otherBody = document.getElementById("installOtherBody");
+  var deferredPrompt = null;
+
+  var GUIDES = {
+    ios: {
+      label: "아이폰·아이패드 (Safari)",
+      steps: [
+        "Safari 아래쪽(또는 위쪽)의 <b>공유 버튼</b>을 눌러요",
+        "메뉴를 아래로 내려 <b>‘홈 화면에 추가’</b>를 눌러요",
+        "이름을 확인하고 오른쪽 위 <b>‘추가’</b>를 눌러요"
+      ],
+      note: "카카오톡·인스타그램 같은 앱 안에서 열었다면, 먼저 Safari로 열어주세요. 앱 안 브라우저에서는 홈 화면에 추가할 수 없어요."
+    },
+    android: {
+      label: "안드로이드 (Chrome)",
+      steps: [
+        "Chrome 오른쪽 위 <b>⋮ 메뉴</b>를 눌러요",
+        "<b>‘홈 화면에 추가’</b> 또는 <b>‘앱 설치’</b>를 눌러요",
+        "<b>‘추가’</b> 또는 <b>‘설치’</b>를 눌러요"
+      ],
+      note: "삼성 인터넷에서는 아래 메뉴(≡) → ‘현재 페이지 추가’ → ‘홈 화면’ 순서예요. 앱 안에서 열었다면 Chrome으로 먼저 열어주세요."
+    },
+    desktop: {
+      label: "컴퓨터 (Chrome·Edge)",
+      steps: [
+        "주소창 오른쪽의 <b>설치 아이콘</b>을 눌러요. 안 보이면 오른쪽 위 <b>⋮ 메뉴</b>를 눌러요",
+        "<b>‘앱 설치’</b> 또는 <b>‘바로가기 만들기’</b>를 눌러요",
+        "<b>‘설치’</b> 또는 <b>‘만들기’</b>를 눌러요"
+      ],
+      note: "설치하면 바탕화면·작업 표시줄에서 " + APP_NAME + "을 앱처럼 바로 열 수 있어요."
+    }
+  };
+
+  function platform() {
+    var ua = navigator.userAgent || "";
+    if (/iphone|ipad|ipod/i.test(ua)) return "ios";
+    if (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1) return "ios";
+    if (/android/i.test(ua)) return "android";
+    return "desktop";
+  }
+  function stepsHtml(steps) {
+    return steps.map(function (s) { return "<li><span>" + s + "</span></li>"; }).join("");
+  }
+  var standalone =
+    (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+    window.navigator.standalone === true;
+
+  function fillGuide() {
+    var mine = platform();
+    stepsEl.innerHTML = stepsHtml(GUIDES[mine].steps);
+    noteEl.textContent = (standalone ? "이미 홈 화면 앱으로 열고 있어요. 다른 기기에도 추가해 보세요. " : "") + GUIDES[mine].note;
+    otherBody.innerHTML = Object.keys(GUIDES)
+      .filter(function (k) { return k !== mine; })
+      .map(function (k) {
+        return "<h3>" + GUIDES[k].label + "</h3><ol class=\"install-steps\">" + stepsHtml(GUIDES[k].steps) + "</ol>";
+      })
+      .join("");
+  }
+  function openSheet() { fillGuide(); openDialog(installSheet); }
+  function closeSheet() { closeDialog(installSheet); }
+  function markInstalled() {
+    installBtn.classList.add("done");
+    var lbl = document.getElementById("installBtnLabel");
+    if (lbl) lbl.textContent = "홈 화면에 추가됨";
+  }
+  if (standalone) markInstalled();
+
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+  window.addEventListener("appinstalled", function () {
+    deferredPrompt = null;
+    closeSheet();
+    markInstalled();
+    toast("홈 화면에 추가됐어요");
+  });
+  installBtn.addEventListener("click", function () {
+    if (!deferredPrompt) { openSheet(); return; }
+    var promptEvent = deferredPrompt;
+    deferredPrompt = null;
+    promptEvent.prompt();
+    promptEvent.userChoice.then(function (choice) {
+      if (choice && choice.outcome === "accepted") { markInstalled(); toast("홈 화면에 추가됐어요"); }
+      else openSheet();
+    }).catch(function () { openSheet(); });
+  });
+  document.getElementById("installClose").addEventListener("click", closeSheet);
+  installSheet.addEventListener("click", function (e) {
+    var r = installSheet.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeSheet();
+  });
+
+  /* 1. 위젯 설정하기 */
+  var widgetBtn = document.getElementById("widgetBtn");
+  var widgetSheet = document.getElementById("widgetSheet");
+  var widgetClose = document.getElementById("widgetClose");
+  var widgetCodeEl = document.getElementById("widgetCode");
+  var widgetCopy = document.getElementById("widgetCopy");
+  var widgetJsonState = document.getElementById("widgetJsonState");
+  var widgetToInstall = document.getElementById("widgetToInstall");
+  var codeCache = null;
+
+  function loadWidgetCode() {
+    if (codeCache) return Promise.resolve(codeCache);
+    return fetch("scriptable_widget.js", { cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.text();
+    }).then(function (t) {
+      codeCache = t;
+      widgetCodeEl.textContent = t;
+      return t;
+    });
+  }
+  function loadWidgetJson() {
+    widgetJsonState.classList.remove("ok", "err");
+    widgetJsonState.textContent = "위젯 데이터 확인 중…";
+    fetch("widget.json", { cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (j) {
+      widgetJsonState.textContent = "위젯 데이터 정상 · " + (j.updated_kst || "");
+      widgetJsonState.classList.add("ok");
+    }).catch(function () {
+      widgetJsonState.textContent = "위젯 데이터 확인 실패";
+      widgetJsonState.classList.add("err");
+    });
+  }
+  widgetBtn.addEventListener("click", function () {
+    openDialog(widgetSheet);
+    loadWidgetCode().catch(function () {
+      widgetCodeEl.textContent = "코드를 불러오지 못했어요. 아래 '.js 파일 다운로드'를 눌러주세요.";
+    });
+    loadWidgetJson();
+  });
+  widgetClose.addEventListener("click", function () { closeDialog(widgetSheet); });
+  widgetSheet.addEventListener("click", function (e) {
+    var r = widgetSheet.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeDialog(widgetSheet);
+  });
+  widgetCopy.addEventListener("click", function () {
+    loadWidgetCode().then(function (code) {
+      return copyText(code).then(function (ok) {
+        toast(ok ? "위젯 코드가 복사됐어요" : "복사에 실패했어요. 코드 상자를 길게 눌러 복사해 주세요");
+      });
+    }).catch(function () { toast("코드를 불러오지 못했어요"); });
+  });
+  widgetToInstall.addEventListener("click", function () {
+    closeDialog(widgetSheet);
+    openSheet();
+  });
+
+  /* 3. 링크 공유하기 */
+  var shareBtn = document.getElementById("shareBtn");
+  shareBtn.addEventListener("click", function () {
+    var data = { title: APP_NAME, text: "지방 42개 구·군 · 호가 12,340단지 · 실거래 3,184만건", url: SHARE_URL };
+    if (navigator.share) {
+      navigator.share(data).then(function () {}).catch(function (err) {
+        if (err && err.name === "AbortError") return;
+        copyText(SHARE_URL).then(function () { toast("링크가 복사됐어요"); });
+      });
+    } else {
+      copyText(SHARE_URL).then(function () { toast("링크가 복사됐어요"); });
+    }
+  });
+})();
+</script>
+
 <script src="data/core.js?v=20261130"></script>
 <script src="data/listings.js?v=20261130"></script>
-<script src="app.js?v=20261130"></script>
+<script src="app.js?v=20261227"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
 </body>
 </html>

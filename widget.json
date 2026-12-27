@@ -1,0 +1,19 @@
+{
+  "title": "METRO 83",
+  "site": "https://k-apt.github.io/apt-dashboard/",
+  "updated_at": "2026-12-27T16:05:00+09:00",
+  "updated_kst": "12-27 16:05 KST",
+  "counts": {
+    "regions": 83,
+    "dongs": 947,
+    "complexes": 23575,
+    "clusters": 34653,
+    "records": 8299656
+  },
+  "areas": [
+    { "name": "서울", "n": 25 },
+    { "name": "경기", "n": 47 },
+    { "name": "인천", "n": 11 }
+  ],
+  "indicators": 70
+}

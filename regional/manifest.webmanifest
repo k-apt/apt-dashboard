@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "REGIONAL 42 · 지방 부동산 데이터 랩",
+  "short_name": "REGIONAL 42",
+  "description": "부산·대구·대전·울산·청주·천안·세종 42개 구·군 | 호가 12,340단지 · 실거래 2016~2026",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F4F6F9",
+  "theme_color": "#F4F6F9",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

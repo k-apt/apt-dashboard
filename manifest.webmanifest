@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "METRO 83 · 부동산 데이터 랩",
+  "short_name": "METRO 83",
+  "description": "서울 25구 · 경기 47시군구 · 인천 11구군 | 23,575단지 · 지표 70선",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F5F7FB",
+  "theme_color": "#F5F7FB",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

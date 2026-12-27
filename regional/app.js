@@ -416,7 +416,7 @@ function renderSeries() {
     ins = `<b>2016 ${fmtN(a[3])}만/평</b> → <b>2026 ${fmtN(b[3])}만/평</b>` +
       (ch != null ? ` · 10년 <em>${ch > 0 ? '+' : ''}${ch.toFixed(1)}%</em>` : '') +
       (pk ? ` · 직전 최고 <b>${pk[0]} ${fmtN(pk[3])}만</b>` : '') +
-      ` · 중위가와 달리 평형 구성 영향을 덜 받습니다`;
+      ` · 평형 구성 영향 적음`;
   } else if (S.series === 'ratio') {
     const dpp = (a[8] != null && b[8] != null) ? b[8] - a[8] : null;
     ins = `<b>2016 ${pct(a[8])}</b> → <b>2026 ${pct(b[8])}</b>` + (dpp != null ? ` · <em>${dpp > 0 ? '+' : ''}${dpp.toFixed(1)}pp</em>` : '') +
@@ -605,7 +605,7 @@ function renderScatter() {
   }).filter(Boolean).sort((a, b) => b.v - a.v);
   $('#scatterInsight').innerHTML = `<b>괴리율 중위 ${sgn(me)}</b> · 호가가 실거래보다 높은 단지 <em>${Math.round(100 * gapAll.filter(v => v > 0).length / gapAll.length)}%</em>` +
     `<br>시도별 중위: ` + cityMed.map(c => `<b>${c.n}</b> ${sgn(c.v)}`).join(' · ') +
-    (S.scatter === 'cx' ? '<br><span style="color:var(--sub)">표본이 적거나 평형이 다른 단지에서 값이 크게 튑니다 — 점을 눌러 단지별로 확인하세요.</span>' : '');
+    (S.scatter === 'cx' ? '<br><span style="color:var(--sub)">표본 적거나 평형 다른 단지에서 값이 크게 튐 · 점을 눌러 확인</span>' : '');
 
   // 툴팁·탭
   const tip = makeTooltip(host);
@@ -687,7 +687,7 @@ function renderCx() {
   const per = 40, show = sorted.slice(0, S.page * per);
   const nH = arr.filter(r => r[F.src]).length;
   $('#cxDesc').textContent = fmtN(arr.length) + '단지 (호가 ' + fmtN(nH) + ' · 실거래만 ' + fmtN(arr.length - nH) + ') · ' + CXSORT[S.cxSort].l + ' 순' + (TX.length ? '' : ' · 실거래 단지 불러오는 중');
-  if (!arr.length) { $('#cxBody').innerHTML = '<div class="empty">조건에 맞는 단지가 없습니다.<br>필터를 줄이거나 검색어를 바꿔 보세요.</div>'; return; }
+  if (!arr.length) { $('#cxBody').innerHTML = '<div class="empty">조건에 맞는 단지 없음<br>필터를 줄이거나 검색어를 바꿔 보세요</div>'; return; }
   $('#cxBody').innerHTML = `<div class="cxlist">${show.map(r => {
     const p = priceOf(r);
     const gapTxt = r[F.gap] != null ? sgn(r[F.gap]) : '';
@@ -807,22 +807,22 @@ function renderNotes() {
     </div>
     <b>원천</b>
     <ul>
-      <li><b>호가</b> — 네이버부동산 단지별 매매·전세 매물 ${fmtN(c.hogaMae)}·${fmtN(c.hogaJeon)}건(합 ${fmtN(c.hogaMae + c.hogaJeon)}건), 매물 있는 ${fmtN(c.hogaCxWithListing)}단지 / 전체 ${fmtN(c.hogaCx)}단지. 동일매물 묶기(ad=true) 기준이라 같은 집의 중복 광고는 1건.</li>
-      <li><b>실거래</b> — 국토부 실거래가 2016~2026년 11개년, 7개 시도 원천 3,797,316행(정규화 1,589,878 매매·2,207,436 전월세) 중 <b>42개 구·군 ${fmtN(c.txTotal)}건</b>(매매 ${fmtN(c.txMae)} · 전세 ${fmtN(c.txJeon)} · 월세 ${fmtN(c.txWolse)}). 해제 거래 54,232건 제외. 나머지는 아산·계룡 등 42개 지역 밖 시군구.</li>
-      <li><b>전세가율</b> — 같은 단지의 매매·전세를 매칭한 단지 중위값(실거래 ${M.ratioMiddleReal}%). 호가는 매물 ${fmtN(COUNT.ratioCxHoga)}단지 기준으로 따로 계산합니다.</li>
-      <li><b>괴리율</b> — 호가 매매중위 ÷ 실거래 매매중위 − 1. ${fmtN(c.gapCx)}단지 연결, 중위 +${M.gapMedian}%.</li>
+      <li><b>호가</b> — 네이버부동산 매매·전세 매물 ${fmtN(c.hogaMae)}·${fmtN(c.hogaJeon)}건(합 ${fmtN(c.hogaMae + c.hogaJeon)}건) · 매물 있는 단지 ${fmtN(c.hogaCxWithListing)}/${fmtN(c.hogaCx)} · 동일매물 묶기(ad=true) 기준</li>
+      <li><b>실거래</b> — 국토부 실거래 2016~2026 7개 시도 3,797,316행(매매 1,589,878·전월세 2,207,436) 중 <b>42개 구·군 ${fmtN(c.txTotal)}건</b>(매매 ${fmtN(c.txMae)} · 전세 ${fmtN(c.txJeon)} · 월세 ${fmtN(c.txWolse)}) · 해제 54,232건 제외 · 나머지는 아산·계룡 등 42개 지역 밖</li>
+      <li><b>전세가율</b> — 같은 단지 매매·전세 매칭 단지 중위(실거래 ${M.ratioMiddleReal}%) · 호가 기준 ${fmtN(COUNT.ratioCxHoga)}단지</li>
+      <li><b>괴리율</b> — 호가 매매중위 ÷ 실거래 매매중위 − 1 · ${fmtN(c.gapCx)}단지 연결 · 중위 +${M.gapMedian}%</li>
     </ul>
     <b>읽는 법·한계</b>
     <ul>
-      <li>2026년은 <b>1~11월(11/26까지)</b> 누계라 다른 해와 직접 비교하면 적게 보입니다. 차트의 마지막 점은 점선 음영으로 표시했습니다.</li>
-      <li>호가는 <b>매물 호가</b>이지 체결가가 아닙니다. 실거래는 계약일 기준이며 2024~2026 단지 요약은 3년 누적입니다.</li>
-      <li>중위가는 그해 거래된 <b>평형·단지 구성</b>에 따라 달라집니다. 거래가 급감한 2021~2022년에는 소형·저가 거래 비중이 커지며 중위가가 낮게 보일 수 있어, 추세는 <b>평당가</b>와 함께 보는 것이 안전합니다.</li>
-      <li>다중 선택 시 중위가는 구·군별 분포를 합쳐 다시 계산합니다(1,000만원 버킷, 오차 ±500만원 이내).</li>
-      <li>세대수는 단지마스터 기준. 호가 데이터가 없는 소형 단지는 '세대 미확인'으로, 세대수 필터를 걸면 빠집니다.</li>
-      <li>괴리율은 표본이 적은 단지에서 크게 튑니다. '확인필요' 28곳은 단지명 유사도가 낮아 산점도에서 빈 원으로 표시했습니다.</li>
-      <li>지역 라벨은 시·군·구 단위(예: 부산 해운대구)이고, 청주·천안은 충북·충남 소속입니다.</li>
+      <li>2026년은 <b>1~11월(11/26까지)</b> 누계 · 차트 마지막 점은 점선 음영</li>
+      <li>호가는 <b>매물 호가</b>, 실거래는 계약일 기준 · 2024~2026 단지 요약은 3년 누적</li>
+      <li>중위가는 그해 <b>평형·단지 구성</b>에 따라 달라짐(2021~2022는 소형·저가 비중↑) — 추세는 <b>평당가</b>와 함께</li>
+      <li>다중 선택 중위가는 구·군 분포를 합쳐 재계산(1,000만원 버킷, 오차 ±500만원)</li>
+      <li>세대수는 단지마스터 기준 · 호가 없는 소형 단지는 '세대 미확인'으로 세대수 필터에서 빠짐</li>
+      <li>괴리율은 표본 적은 단지에서 크게 튐 · '확인필요' 28곳은 산점도 빈 원</li>
+      <li>지역 라벨은 시·군·구 단위 · 청주·천안은 충북·충남 소속</li>
     </ul>
-    <div style="font-size:10.5px;color:var(--sub)">호가 단지 요약은 ${fmtN(c.hogaCx)}단지 ${fmtN(c.hogaMae + c.hogaJeon)}건(매매 ${fmtN(c.hogaMae)}·전세 ${fmtN(c.hogaJeon)})입니다. 수도권 83개 지역은 <a href="../" style="color:var(--acc);font-weight:700">METRO 83</a>에서 봅니다. 이 페이지는 지방 42개 지역 전용으로 완전히 분리된 데이터셋을 씁니다.</div>`;
+    <div style="font-size:10.5px;color:var(--sub)">호가 ${fmtN(c.hogaCx)}단지 ${fmtN(c.hogaMae + c.hogaJeon)}건(매매 ${fmtN(c.hogaMae)}·전세 ${fmtN(c.hogaJeon)}) · 지방 42개 구·군 전용 데이터셋 · 수도권 83개 지역은 <a href="../" style="color:var(--acc);font-weight:700">METRO 83</a></div>`;
 }
 
 /* ── 랭킹 PNG용 SVG ──────────────────────────────────── */
@@ -986,7 +986,7 @@ function init() {
   applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
   readHash();
   $('#hdmeta').innerHTML = `<span>기준일 <b>${M.asof}</b></span><span>호가 <b>${M.hogaAsOf}</b></span>` +
-    `<span>실거래 <b>${fmtN(COUNT.txMae + COUNT.txJeon + 707673)}건</b></span><span>단지마스터 <b>${fmtN(COUNT.masterCx)}단지</b></span>`;
+    `<span>실거래 <b>${fmtN(COUNT.txTotal)}건</b></span><span>단지마스터 <b>${fmtN(COUNT.masterCx)}단지</b></span>`;
   renderSeriesTabs(); renderRankTabs(); renderCxTabs();
   sync(); renderNotes();
   setTimeout(loadTx, 900);
