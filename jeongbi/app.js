@@ -23,7 +23,7 @@ const T = {
     stage:['초기·구역지정','추진위·조합설립','사업시행인가','관리처분·이주','착공·공사중','준공·이전고시'],
     stageShort:['초기·지정','추진위·조합','사업시행','관리처분','착공','준공'],
     sizeKey:'a', sizeLabel:'구역면적', unit:'㎡',
-    desc:'정비구역 지정부터 준공까지 861곳. 583곳은 구역면적, '+POLY_N+'곳은 서울시 고시 경계(실제 폴리곤)를 갖고 있습니다.',
+    desc:'구역 지정부터 준공까지 861곳 · 면적 583곳 · 서울시 고시 경계 '+POLY_N+'곳',
     sorts:[['a','면적 큰 순'],['a2','면적 작은 순'],['hh','계획세대수 순'],['tier','급지 티어 순'],['st','단계 순'],['n','이름 순']]
   },
   reb:{
@@ -32,7 +32,7 @@ const T = {
     stage:['안전진단·구역지정','추진위·조합설립','사업시행인가','관리처분·이주','착공·공사중','준공 완료'],
     stageShort:['준비','조합','사업시행','관리처분','공사중','준공'],
     sizeKey:'hh', sizeLabel:'계획세대수', unit:'세대',
-    desc:'단지 단위 재건축 737곳. 642곳의 세대수와 449곳의 계획세대수, 단계별 고시일을 담았습니다.',
+    desc:'단지 단위 재건축 737곳 · 세대수 642곳 · 계획세대수 449곳',
     sorts:[['hh','계획세대수 순'],['up','세대수 증가율 순'],['hho','기존세대수 순'],['y','준공연도 순'],['st','단계 순'],['n','이름 순']]
   },
   rem:{
@@ -41,7 +41,7 @@ const T = {
     stage:['초기·안전진단','추진위·조합·심의','사업시행·행위허가','관리처분·이주','착공·공사중','준공 완료'],
     stageShort:['초기','심의','사업승인','이주','공사중','준공'],
     sizeKey:'hh', sizeLabel:'세대수', unit:'세대',
-    desc:'수도권 리모델링 148곳. 131곳의 세대수와 134곳의 추정 분담금·마진, 단지별 참고 링크를 함께 담았습니다.',
+    desc:'수도권 리모델링 148곳 · 세대수 131곳 · 분담금·마진 134곳',
     sorts:[['hh','세대수 순'],['margin','예상 마진 순'],['mrate','마진율 순'],['dd','분담금 순'],['st','단계 순'],['n','이름 순']]
   }
 };
@@ -213,8 +213,7 @@ function homeHTML(){
   <section class="hero">
     <span class="eyebrow">수도권 · 2026.12 기준</span>
     <h2>수도권 정비사업 규모 분석</h2>
-    <p>재개발 861곳, 재건축 737곳, 리모델링 148곳 — 모두 1,746곳을 단계·규모·지역으로 나눠 한 화면에 담았습니다.
-    사업 유형을 넘나들며 단계별 분포를 비교하고, 단지별 상세와 지도까지 바로 확인할 수 있습니다.</p>
+    <p>재개발 861 · 재건축 737 · 리모델링 148 — 수도권 1,746곳의 단계·규모·지역 분포</p>
     <div class="meta">재개발 2026-12-03 · 재건축 2026-12-01 · 리모델링 2026-11-28 기준</div>
   </section>
 
@@ -307,16 +306,13 @@ function homeHTML(){
     <div class="card panel">
       <div class="dlbar">${dlBar()}</div>
       <div class="repgrid" style="margin-top:12px">${reportGrid()}</div>
-      <div class="note" style="margin-top:9px">재개발 고시 경계(실측 폴리곤) ${POLY_N}곳은 <b style="color:var(--ink2)">재개발</b> 탭의 지도에서 도형으로 보입니다.
-      화면에서 내려받는 파일은 모두 원본 그대로입니다 — 엑셀 3종(xlsx)과 PNG 7장(1920×2400).</div>
+      <div class="note" style="margin-top:9px">고시 경계 폴리곤 ${POLY_N}곳은 <b style="color:var(--ink2)">재개발</b> 탭 지도에 도형으로 표시 · 엑셀 3종 · PNG 7장 원본</div>
     </div>
   </section>
 
   <footer class="ft">
-    자료 · 서울시 정비사업 정보몽땅 · 경기도 정비사업 통계 · 인천광역시 도시정비사업 추진현황 · 국토교통부 1기 신도시 선도지구 ·
-    한국리모델링협회 월별 추진현황 · 지자체 고시·보도 · 국토부 실거래가<br>
-    재개발 구역 경계 · 서울 열린데이터광장 도시계획사업 공간정보(서울플랜+ 2026.09) ${POLY_N}곳 · 좌표·역세권 · 수도권 23,575단지 DB<br>
-    화면의 규모·단계는 원자료 공개분 기준이며, 미공개 항목은 ‘–’로 표시했습니다. 추정 지표(분담금·마진)는 리모델링 148곳 분석 모델값입니다.
+    자료 · 서울시 정비사업 정보몽땅 · 경기 정비사업 통계 · 인천 도시정비사업 추진현황 · 국토부 · 한국리모델링협회<br>
+    고시 경계 · 서울플랜+ 도시계획사업 공간정보 2026.09 (${POLY_N}곳) · 공개 원자료 기준, 미공개 ‘–’ · 분담금·마진은 리모델링 148곳 모델값
   </footer>
 </div>`;
 }
@@ -412,14 +408,14 @@ function refBlock(t){
     <div class="card panel" style="padding:14px 16px">
       <div style="font-size:11.5px;color:var(--muted);font-weight:800;margin-bottom:8px">원자료 · 참고 링크</div>
       <div class="lks">${R.map(([label,u,k])=>`<a href="${u}" ${u.startsWith('http')?'target="_blank" rel="noopener"':''} class="${k}">${esc(label)}</a>`).join('')}</div>
-      <div class="note" style="margin-top:9px">기준일 ${t==='redev'?'2026-12-03':t==='reb'?'2026-12-01':'2026-11-28'} · 규모·단계는 공개된 원자료 기준이고, 미공개 항목은 ‘–’로 표시했습니다.</div>
+      <div class="note" style="margin-top:9px">기준일 ${t==='redev'?'2026-12-03':t==='reb'?'2026-12-01':'2026-11-28'} · 공개 원자료 기준 · 미공개 ‘–’</div>
     </div>
   </section>`;
 }
 
 function listHTML(t,arr){
   const f=STATE.f[t];
-  if(!arr.length) return '<div class="empty">조건에 맞는 사업이 없습니다. 필터를 바꿔 보세요.</div>';
+  if(!arr.length) return '<div class="empty">조건에 맞는 사업 없음 · 필터 변경</div>';
   const show=arr.slice(0,f.limit);
   return '<div class="list">'+show.map(it=>itemHTML(t,it)).join('')+'</div>'+
     (arr.length>f.limit?`<button class="more-btn" id="morebtn">더 보기 · 남은 ${nf(arr.length-f.limit)}곳</button>`:'');
@@ -476,8 +472,8 @@ function mapHTML(t){
     <div style="font-size:11.5px;color:var(--muted);font-weight:800;margin-bottom:7px">지도 자료 내려받기 · 엑셀 3종 · 규모 비교 리포트 7장</div>
     <div class="dlbar">${dlBar()}</div>
     <div class="note" style="margin-top:7px">${t==='redev'
-      ? '지도의 실선 도형은 서울시 도시계획사업 공간정보(서울플랜+ 2026.09) 고시 경계 ${POLY_N}곳입니다. 나머지 구역은 좌표 점으로 표시했습니다.'
-      : '단지 위치는 주소·좌표 기반이며 점선 원은 자치구·법정동 중심 표시입니다.'}</div>
+      ? '실선 도형 = 서울시 고시 경계(서울플랜+ 2026.09) ${POLY_N}곳 · 나머지 좌표 점'
+      : '주소·좌표 기반 · 점선 원 = 자치구·법정동 중심'}</div>
   </div>`;
 }
 let MAP=null, LG=null, MAP_T=null;
@@ -567,7 +563,7 @@ function popupHTML(t,it){
 function chartHTML(t,arr){
   return `<div class="card chartbox">
     <canvas id="strip"></canvas>
-    <div class="chartnote">가로축은 ${T[t].sizeLabel}(${T[t].unit}) 로그 스케일 · 세로는 단계 · 점 하나가 사업 1곳 · 점을 누르면 상세가 열립니다.<br>아래 표는 ${T[t].sizeLabel}${josa(T[t].sizeLabel,'이','가')} 확인된 ${nf(arr.filter(x=>x.sz!=null).length)}곳 기준입니다.</div>
+    <div class="chartnote">가로축 ${T[t].sizeLabel}(${T[t].unit}) 로그 · 세로 단계 · 점 = 사업 1곳 · 누르면 상세<br>아래 표는 ${T[t].sizeLabel} 확인 ${nf(arr.filter(x=>x.sz!=null).length)}곳 기준</div>
     <table class="sum"><thead><tr><th>단계</th><th>곳수</th><th>평균</th><th>중앙값</th><th>합계</th><th>최대</th></tr></thead>
     <tbody>${[1,2,3,4,5,6].map(st=>{
       const sub=arr.filter(x=>x.st===st&&x.sz!=null);
@@ -1349,16 +1345,15 @@ function compareHTML(){
   const vTitle=v.by==='stage'?cfg.label+' — 단계별 '+(v.t==='redev'?'구역 크기':'세대수')
                             :cfg.label+' — 권역별 '+(v.t==='redev'?'구역 크기':'세대수');
   const vNote=v.by==='stage'
-    ?'패널 머리 = 그 단계 전체 곳수·평균·중앙값, 오른쪽 = 합계. 모든 패널이 같은 축척입니다.'
-    :'패널 머리 = 그 권역 전체 곳수·평균·중앙값, 오른쪽 = 합계. 모든 패널이 같은 축척입니다.';
+    ?'패널 머리 = 단계 전체 곳수·평균·중앙값 · 오른쪽 합계 · 같은 축척'
+    :'패널 머리 = 권역 전체 곳수·평균·중앙값 · 오른쪽 합계 · 같은 축척';
 
   return `
 <div class="wrap">
   <section class="cmphead">
     <div class="row"><span class="pill">규모 비교</span><span>2026.12 기준 · 같은 눈금으로 본 크기</span></div>
     <h2>정비사업 규모 비교</h2>
-    <p>재개발 구역면적 583곳 · 재건축 세대수 642곳 · 리모델링 세대수 131곳 — 단위가 다르므로 각 유형의 눈금 안에서 봅니다.
-    도형은 실제 고시 경계, 원은 세대수에 비례하며, 모든 패널이 같은 축척이라 패널 사이에서도 크기를 견줄 수 있습니다.</p>
+    <p>재개발 면적 583 · 재건축 세대수 642 · 리모델링 세대수 131 — 유형별 눈금 안에서 비교 · 같은 축척</p>
     <div class="tstats">
       <div class="tstat"><b>${nf(S.redev.n)}</b><span>재개발 곳수</span></div>
       <div class="tstat"><b>${szTxt('redev',S.redev.med)}</b><span>재개발 중앙</span></div>
@@ -1383,15 +1378,14 @@ function compareHTML(){
     </div>
     <div class="pgrid" id="pgrid"></div>
     <div id="plegend"></div>
-    <div class="cmpnote">${vNote} 막대·도형을 누르면 해당 구역·단지 상세가 열립니다.
-    재개발은 면적(㎡), 재건축·리모델링은 세대수 — 척도가 달라 유형 사이의 직접 비교는 하지 않습니다.</div>
+    <div class="cmpnote">${vNote} · 누르면 구역·단지 상세 · 재개발 ㎡, 재건축·리모델링 세대수 — 단위가 달라 유형 간 직접 비교는 안 함</div>
   </section>
 
   <section class="sec">
     <div class="sec-h"><h2>규모 비교 리포트</h2><p>원본 7장 · 눌러서 크게 보기 · PNG 저장</p></div>
     <div class="repgrid">${reportGrid()}</div>
     <div class="dlbar" style="margin-top:12px">${dlBar()}</div>
-    <div class="note" style="margin-top:9px">그림은 2026-12-07 제작한 다크 톤 원본(1920×2400)입니다. 위 인터랙티브 비교와 같은 데이터·같은 축척 규칙을 씁니다.</div>
+    <div class="note" style="margin-top:9px">2026-12-07 제작 원본 1920×2400 · 위 비교와 같은 데이터·축척</div>
   </section>
 
   <section class="sec">
@@ -1420,18 +1414,17 @@ function compareHTML(){
         <div id="ov-rem"></div>
       </div>
       <div id="ov-axis" class="cmpaxis"></div>
-      <div class="cmpnote">가로축 세대수(로그) — 재건축·리모델링이 같은 축입니다. 실선은 중앙값, 점선은 평균, 점을 누르면 상세가 열립니다.</div>
+      <div class="cmpnote">가로축 세대수(로그) · 실선 중앙값 · 점선 평균 · 누르면 상세</div>
     </div>
     <div class="cmp3" style="margin-top:12px">${CMPT.map(t=>card3(t,A[t])).join('')}</div>
     <div style="margin-top:12px">${cmpTables()}</div>
-    <div class="cmpnote">재개발 구역면적은 861곳 중 583곳만 원자료에 공개돼 있고, 경기 141곳은 면적이 없어 이 비교에서 빠집니다.
-    재건축·리모델링 세대수는 계획세대수 우선, 없으면 기존세대수입니다.</div>
+    <div class="cmpnote">재개발 면적은 861곳 중 583곳 공개 · 경기 141곳 면적 없음 · 세대수는 계획 우선, 없으면 기존</div>
   </section>
 
   <footer class="ft">
-    재개발 구역면적 · 서울시 정비사업 정보몽땅(2026.12) + 서울플랜+ 도시계획사업 공간정보(2026.09) ${POLY_N}곳 실측 경계<br>
-    재건축·리모델링 세대수 · 지자체 고시·정비사업 통계(2026.12) · 한국리모델링협회 월별 추진현황 — 세대수는 계획세대수 우선, 없으면 기존세대수<br>
-    화면의 규모는 공개된 원자료 기준이며 미공개 항목은 ‘–’로 표시했습니다. 재개발(㎡)과 세대수는 단위가 달라 유형 안에서만 직접 비교할 수 있습니다.
+    재개발 구역면적 · 서울시 정비사업 정보몽땅 · 서울플랜+ 공간정보 2026.09 (${POLY_N}곳 경계)<br>
+    재건축·리모델링 세대수 · 지자체 고시·한국리모델링협회 (계획세대수 우선)<br>
+    공개 원자료 기준, 미공개 ‘–’ · 재개발(㎡)과 세대수는 단위가 달라 유형 안에서만 비교
   </footer>
 </div>`;
 }
