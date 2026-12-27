@@ -2,11 +2,12 @@
    - 화면(HTML)은 네트워크 우선, 실패 시 캐시
    - 위젯 파일은 네트워크 우선(실패 시 캐시)
    - 그 밖의 같은 출처 정적 파일(아이콘·매니페스트)은 캐시 우선 */
-var CACHE = "metro83-v1";
+var CACHE = "metro83-v2";
 var SCOPE = self.registration.scope;            /* https://k-apt.github.io/apt-dashboard/ */
+var SCOPE_PATH = new URL(SCOPE).pathname;
 function u(p) { return new URL(p, SCOPE).href; }
 var SHELL = [u("./"), u("index.html"), u("manifest.webmanifest"), u("icon-192.png"), u("icon-512.png"), u("apple-touch-icon.png")];
-var FRESH = [u("widget.json"), u("scriptable_widget.js")];
+var FRESH = ["widget.json", "scriptable_widget.js"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(
@@ -39,14 +40,15 @@ self.addEventListener("fetch", function (e) {
   if (req.method !== "GET") return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  if (url.href.indexOf(SCOPE) !== 0) return;
+  if (url.pathname.indexOf(SCOPE_PATH) !== 0) return;
+  var rel = url.pathname.slice(SCOPE_PATH.length);
 
   if (req.mode === "navigate") {
     e.respondWith(netFirst(req));
     return;
   }
 
-  if (FRESH.indexOf(url.href) !== -1) {
+  if (FRESH.indexOf(rel) !== -1) {
     e.respondWith(netFirst(req));
     return;
   }
